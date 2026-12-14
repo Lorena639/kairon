@@ -245,7 +245,8 @@ function quien(slide, texto) {
   s.addNotes("DANI: (Abrir la web antes de empezar, en local, zoom al 125 %.) " +
     "1. Portada: lo que ofrece KAIRON y los planes. 2. SOC en vivo: pulsamos «Simular un ataque» y narramos los pasos: alerta, bloqueo, recogida de pruebas. " +
     "3. Anatomía de un incidente: el mismo caso contado minuto a minuto, también desde lo que ve el cliente. 4. El informe del caso KAIRON-0428 con la tabla de pruebas y su SHA-256. " +
-    "Importante decirlo: la web es la maqueta del servicio y usa datos simulados. El laboratorio real con Wazuh es lo que estamos montando ahora.");
+    "Importante decirlo: la web es la maqueta del servicio y usa datos simulados. El laboratorio real con Wazuh es lo que estamos montando ahora. " +
+    "SI LA DEMO FALLA: en modo presentación escribir 14 y pulsar Intro. Las diapositivas 14 a 17 están ocultas y tienen las capturas de cada paso; al acabar, escribir 9 e Intro para volver.");
 
   // ---------- 9 estado ----------
   pres.addSection({ title: "Estado y plan" });
@@ -349,6 +350,31 @@ function quien(slide, texto) {
   s.addText([{ text: "Detectar a tiempo y actuar en el momento justo.", options: { italic: true, breakLine: true } },
     { text: "Antonia Lorena Cracana · João Daniel de Paiva Oliveira", options: { color: C.background1, fontSize: 12 } }], { placeholder: "body" });
   s.addNotes("AMBOS: Gracias. Abrimos la ronda de preguntas.");
+
+  // ---------- 14-17 respaldo (ocultas) ----------
+  pres.addSection({ title: "Respaldo de la demo" });
+  const respaldo = [
+    ["Respaldo 1 · Portada de la web", "web-portada.png", 1440 / 810, "Lo que ofrece KAIRON: vigilancia continua, bloqueo rápido y pruebas.",
+      "RESPALDO 1. Portada de la web: el mensaje principal y el botón para pedir una auditoría. Desde aquí se llega a los planes y al SOC en vivo."],
+    ["Respaldo 2 · Simulador de ataque", "web-ataque-c.png", 1360 / 535, "Tras pulsar «Simular un ataque»: alerta, bloqueo de la IP, aislamiento del equipo y pruebas con SHA-256.",
+      "RESPALDO 2. Esto es lo que se ve al pulsar «Simular un ataque»: la consola recibe la alerta de persistencia, bloquea la IP atacante en el cortafuegos, aísla el equipo y registra las pruebas con su SHA-256. Datos simulados."],
+    ["Respaldo 3 · Anatomía de un incidente", "web-incidente.png", 1440 / 810, "El mismo caso contado minuto a minuto: un correo falso, un clic y cuarenta minutos.",
+      "RESPALDO 3. Anatomía de un incidente: el caso KAIRON-0428 contado minuto a minuto, desde la entrada por phishing hasta el informe, también desde lo que ve el cliente."],
+    ["Respaldo 4 · Pruebas con su huella", "web-evidencias.png", 1440 / 810, "Informe del caso KAIRON-0428: cada prueba con hora UTC y hash SHA-256. Es lo que generará nuestra herramienta.",
+      "RESPALDO 4. Tabla de evidencias del informe: cada prueba con su hora UTC y su SHA-256. Es justo lo que tiene que generar nuestra herramienta forense en Python: procesos, conexiones, usuarios y persistencia. Para volver, escribir 9 e Intro."],
+  ];
+  respaldo.forEach(([t, img, ratio, pie, nota]) => {
+    const sl = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: "Respaldo de la demo" });
+    sl.hidden = true;
+    sl.addText(t, { placeholder: "title" });
+    quien(sl, "Dani");
+    const maxW = 9, maxH = 3.55;
+    let w = maxW, h = w / ratio;
+    if (h > maxH) { h = maxH; w = h * ratio; }
+    sl.addImage({ path: IMG + "/" + img, x: 0.5 + (maxW - w) / 2, y: 1.15, w, h, altText: t });
+    sl.addText(pie, { x: 0.5, y: 4.78, w: 9, h: 0.35, fontSize: 12, italic: true, color: C.text2, align: "center", isTextBox: true, margin: 0 });
+    sl.addNotes(nota);
+  });
 
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);
