@@ -103,13 +103,13 @@ En mi PC va Wazuh, que es el SOC que vigila. En el de Dani van el firewall pfSen
 
 **D:** Os contamos con sinceridad dónde estamos.
 
-- **Hecho:** los tres primeros capítulos de la memoria y la web.
-- **Empezado:** las máquinas virtuales, creadas pero sin configurar.
-- **Por hacer:** pfSense y las cuatro redes, Wazuh con sus agentes, los ataques con respuesta activa y la herramienta forense.
+- **Hecho:** la planificación (capítulos 1 a 3 de la memoria), la web de KAIRON y la máquina virtual del servidor Linux.
+- **Empezado:** el laboratorio, con una de las cinco máquinas.
+- **Por hacer:** pfSense y las cuatro redes, Windows y Kali, Wazuh con sus agentes, los ataques con respuesta activa y la herramienta forense.
 
 Tenemos hitos semanales. El más importante es el 29 de enero: ese día hacemos el corte de alcance y lo que no funcione se quita. Preferimos un proyecto pequeño y terminado a uno grande a medias.
 
-> ⚠️ Antes de presentar, actualizad esta diapositiva y este párrafo con lo que esté hecho ese día. Los datos son del seguimiento del 18-12-2026.
+> ⚠️ Estado a 17-12-2026. Si avanzáis antes de presentar, actualizad esta diapositiva y este párrafo con lo que esté hecho ese día.
 
 ## 11 · Riesgos · L · 0:45 (acaba en 14:45)
 
