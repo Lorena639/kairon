@@ -512,7 +512,7 @@ main { position: relative; }
 .oficio__lacre { fill: var(--oro); stroke: none; transform-origin: 78px 92px; transform: scale(0.45); opacity: 0.5; transition: transform 0.5s var(--salida), opacity 0.4s; }
 #demostrar:hover .oficio__lacre, #demostrar:focus-within .oficio__lacre { transform: scale(1); opacity: 1; }
 
-.oficios__mas, .libro__mas, .metodo__mas, .faq__mas {
+.oficios__mas, .libro__mas, .metodo__mas, .faq__mas, .equipo__mas {
   display: flex;
   flex-wrap: wrap;
   gap: 12px 40px;
