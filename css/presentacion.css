@@ -350,7 +350,7 @@ html.pres-js, html.pres-js body { height: 100%; overflow: hidden; }
 .captura { max-width: min(100%, 115vh); }
 .captura img { display: block; width: 100%; height: auto; max-height: 52vh; object-fit: cover; object-position: top; }
 
-/* ---------- 4. Pie: la regla de los 15 minutos ---------- */
+/* ---------- 4. Pie: la regla de los 17 minutos ---------- */
 .pres__pie { position: fixed; left: var(--margen); right: var(--margen); bottom: clamp(10px, 2vh, 20px); z-index: 10; pointer-events: none; }
 .sin-js .pres__pie { display: none; }
 .pres__regla { position: relative; height: 22px; color: var(--tinta-pres); transition: color 1s; }

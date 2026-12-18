@@ -33,7 +33,7 @@
   const diapos = $$(".diapo");
   const principales = diapos.filter((d) => !d.hasAttribute("data-respaldo"));
   const TOTAL = principales.length;
-  const DURACION = 900; // 15 minutos, en segundos
+  const DURACION = 1020; // 17 minutos (la profe pide entre 15 y 20), en segundos
   let actual = -1;
 
   /* ---------- 1. El cielo de cada hora (los mismos tonos que la portada y las páginas interiores) ---------- */
@@ -261,7 +261,7 @@
   }
   window.addEventListener("resize", () => { partidos.forEach((s) => s.revert()); partidos.clear(); });
 
-  // La regla de sesenta marcas (diapositiva 2) y la del pie (quince minutos = sesenta marcas de 15 s)
+  // La regla de sesenta marcas (diapositiva 2) y la del pie (sesenta marcas a lo largo de los 17 minutos)
   function regla(caja, especial) {
     if (!caja) return [];
     const marcas = [];
@@ -422,7 +422,8 @@
     estado.classList.remove("tarde", "bien");
     if (!crono.inicio) estado.textContent = "El cronómetro arranca al pasar de la portada (o con T).";
     else if (isNaN(fin)) estado.textContent = "Respaldo: contadlo deprisa y volved a la 8.";
-    else if (s > fin) { estado.textContent = "Vais " + mmss(s - fin) + " tarde" + (actual < 10 ? " · recortad la 5 o la 11" : ""); estado.classList.add("tarde"); }
+    else if (s > fin) { estado.textContent = "Vais " + mmss(s - fin) + " tarde" + (actual < 10 ? " · recortad la 5 o la 11 (sin bajar de 15 minutos)" : ""); estado.classList.add("tarde"); }
+    else if (s < fin - (parseFloat(d.dataset.dura) || 0) - 60) { estado.textContent = "Vais " + mmss(fin - parseFloat(d.dataset.dura) - s) + " rápidos · id más despacio: no bajéis de 15 minutos"; estado.classList.add("tarde"); }
     else { estado.textContent = "A tiempo · quedan " + mmss(fin - s) + " para acabar esta"; estado.classList.add("bien"); }
   }
   setInterval(tic, 500);
