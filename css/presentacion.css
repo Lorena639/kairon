@@ -453,3 +453,17 @@ html.pres-js, html.pres-js body { height: 100%; overflow: hidden; }
   .pres__escena, .pres__barra, .pres__pie, .pres__notas, .pres__hora { display: none !important; }
   .pres-js .diapo { position: relative; visibility: visible; opacity: 1; page-break-after: always; }
 }
+
+/* ---------- Ventana del presentador (V): notas grandes, sin paisaje; el proyector enseña solo las diapositivas ---------- */
+.pres--presentador .pres__boton--ventana { display: none; }
+.pres--presentador .pres__notas {
+  left: 50%;
+  right: auto;
+  top: 64px;
+  bottom: 20px;
+  transform: translateX(-50%);
+  width: min(980px, calc(100vw - 24px));
+  max-height: none;
+  font-size: 1.3rem;
+}
+.pres--presentador .pres__notas .notas__crono { font-size: 2.4rem; }

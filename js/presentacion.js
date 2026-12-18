@@ -35,6 +35,11 @@
   const TOTAL = principales.length;
   const DURACION = 1020; // 17 minutos (la profe pide entre 15 y 20), en segundos
   let actual = -1;
+  // Ventana del presentador (V): las notas salen en otra ventana, en la pantalla del portátil, y el proyector
+  // solo enseña las diapositivas. Las dos ventanas se siguen con un BroadcastChannel.
+  const PRESENTADOR = new URLSearchParams(window.location.search).has("presentador");
+  const canal = "BroadcastChannel" in window ? new BroadcastChannel("kairon-presentacion") : null;
+  const avisar = (m) => { if (canal) try { canal.postMessage(m); } catch (err) { /* sin canal */ } };
 
   /* ---------- 1. El cielo de cada hora (los mismos tonos que la portada y las páginas interiores) ---------- */
   const TONOS = [
@@ -82,7 +87,7 @@
   /* ---------- 3. El territorio ---------- */
   const movil = window.innerWidth < 760;
   let T = null;
-  if (window.kaironTierra && window.THREE) {
+  if (window.kaironTierra && window.THREE && !PRESENTADOR) { // la ventana del presentador no pinta el paisaje: ahorra GPU
     try { T = window.kaironTierra.crear($(".pres__escena"), { bucle: false, movil, dprMax: movil ? 2 : 1.75 }); } catch (e) { T = null; }
   }
   if (T) html.classList.add("con-tierra");
@@ -353,6 +358,7 @@
     i = limita(i, 0, diapos.length - 1);
     if (i === actual) return;
     const op = opciones || {};
+    if (!op.remoto) avisar({ tipo: "ir", i });
     const adelante = i > actual;
     const vieja = diapos[actual], nueva = diapos[i];
     const previa = actual;
@@ -410,7 +416,12 @@
   const panel = $(".pres__notas");
   const reglaReal = $(".pres__regla-real");
   const mmss = (s) => { const neg = s < 0; s = Math.abs(Math.round(s)); return (neg ? "−" : "") + Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); };
-  function arrancarCrono() { crono.inicio = performance.now(); body.classList.add("pres--crono"); tic(); }
+  function arrancarCrono(desde, remoto) {
+    crono.inicio = typeof desde === "number" ? performance.now() - (Date.now() - desde) : performance.now();
+    body.classList.add("pres--crono");
+    if (!remoto) avisar({ tipo: "crono", desde: Date.now() - (performance.now() - crono.inicio) });
+    tic();
+  }
   function tic() {
     const s = crono.inicio ? (performance.now() - crono.inicio) / 1000 : 0;
     const d = diapos[actual];
@@ -429,8 +440,8 @@
   setInterval(tic, 500);
 
   function pintarNotas() {
-    if (!panel) return;
     const d = diapos[actual];
+    if (!panel || !d) return; // aún no hay diapositiva (las notas se abren antes del arranque)
     const respaldo = d.hasAttribute("data-respaldo");
     $(".notas__quien", panel).textContent = (respaldo ? "Respaldo · " : numero(actual) + " · ") + "Habla: " + (d.dataset.quien || "");
     const dura = parseFloat(d.dataset.dura), fin = parseFloat(d.dataset.fin);
@@ -471,8 +482,12 @@
   }
   document.addEventListener("fullscreenchange", () => { if (botonPantalla) botonPantalla.firstChild.textContent = document.fullscreenElement ? "Salir de pantalla completa " : "Pantalla completa "; });
   const negro = $(".pres__negro");
-  const fundido = () => { if (negro) negro.hidden = !negro.hidden; };
-  if (negro) negro.addEventListener("click", fundido);
+  const fundido = (v, remoto) => {
+    if (!negro) return;
+    negro.hidden = typeof v === "boolean" ? !v : !negro.hidden;
+    if (remoto !== true) avisar({ tipo: "negro", v: !negro.hidden });
+  };
+  if (negro) negro.addEventListener("click", () => fundido());
 
   /* ---------- 11. Teclado, botones, deslizar ---------- */
   let numeroTecleado = "";
@@ -484,7 +499,7 @@
     const k = ev.key;
     if (k === "Escape") {
       if (ayuda && !ayuda.hidden) { verAyuda(false); return; }
-      if (negro && !negro.hidden) { fundido(); return; }
+      if (negro && !negro.hidden) { fundido(false); return; }
       if (panel && !panel.hidden) { notas(false); return; }
       return;
     }
@@ -501,6 +516,7 @@
       case "End": ev.preventDefault(); ir(actual >= TOTAL ? TOTAL - 1 : TOTAL); break;
       case "n": case "N": notas(); break;
       case "t": case "T": arrancarCrono(); break;
+      case "v": case "V": ventanaNotas(); break;
       case "f": case "F": pantalla(); break;
       case "b": case "B": case ".": fundido(); break;
       case "?": verAyuda(); break;
@@ -529,6 +545,7 @@
     else if (acc === "pantalla") pantalla();
     else if (acc === "ayuda") verAyuda();
     else if (acc === "crono") arrancarCrono();
+    else if (acc === "ventana") ventanaNotas();
     else if (acc === "ir8") ir(7);
     else if (acc === "repetir") lanzarInstante();
   });
@@ -550,6 +567,31 @@
   document.addEventListener("keydown", (ev) => { if (ev.key === "Tab") despertar(); });
   despertar();
 
+  /* ---------- 11b. Ventana del presentador ---------- */
+  function ventanaNotas() {
+    if (PRESENTADOR) return;
+    const url = window.location.pathname + "?presentador" + (diapos[actual] ? "#" + diapos[actual].id : "");
+    const w = window.open(url, "kairon-presentador", "width=980,height=760");
+    if (w) { notas(false); try { w.focus(); } catch (err) { /* sin foco */ } }
+  }
+  if (canal) {
+    canal.onmessage = (ev) => {
+      const m = ev.data || {};
+      if (m.tipo === "ir" && typeof m.i === "number") ir(m.i, { remoto: true });
+      else if (m.tipo === "crono" && typeof m.desde === "number") arrancarCrono(m.desde, true);
+      else if (m.tipo === "negro") fundido(!!m.v, true);
+      else if (m.tipo === "hola" && !PRESENTADOR) {
+        // La ventana nueva pregunta dónde vamos
+        avisar({ tipo: "ir", i: actual });
+        if (crono.inicio) avisar({ tipo: "crono", desde: Date.now() - (performance.now() - crono.inicio) });
+      }
+    };
+  }
+  if (PRESENTADOR) {
+    body.classList.add("pres--presentador");
+    document.title = "Notas · KAIRON";
+  }
+
   /* ---------- 12. Arranque: en la diapositiva del enlace (#d8) o en la primera ---------- */
   function desdeEnlace() {
     const m = /^#d(\d{1,2})$/.exec(window.location.hash);
@@ -557,7 +599,8 @@
     return limita(isNaN(n) ? 0 : n, 0, diapos.length - 1);
   }
   window.addEventListener("hashchange", () => ir(desdeEnlace()));
-  try { if (sessionStorage.getItem("kairon-pres-notas") === "1") notas(true); } catch (err) { /* sin almacenamiento */ }
+  if (PRESENTADOR) { notas(true); avisar({ tipo: "hola" }); }
+  else try { if (sessionStorage.getItem("kairon-pres-notas") === "1") notas(true); } catch (err) { /* sin almacenamiento */ }
   const empezar = () => ir(desdeEnlace());
   // Se espera a las fuentes para que el corte en líneas de los títulos caiga bien
   if (document.fonts && document.fonts.ready) Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1500))]).then(empezar);
