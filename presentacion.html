@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es" class="sin-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Modo presentación de KAIRON: el proyecto contado en 15 minutos, con el territorio de la web de fondo, siguiendo el guion de Lorena y Dani.">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="color-scheme" content="dark">
+  <!-- Seguridad de la propia web: solo se cargan recursos de este sitio (también las fuentes); sin scripts en línea -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>Modo presentación · KAIRON · El momento justo</title>
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/kairon.css?v=20261218">
+  <link rel="stylesheet" href="css/presentacion.css?v=20261218">
+</head>
+<body class="pres">
+  <!--
+    MODO PRESENTACIÓN
+    Las 12 diapositivas del guion (docs/GUION-PRESENTACION.md) y 4 de respaldo con capturas.
+    Fondo: el mismo territorio de la portada (js/noche-tierra.js). Cada diapositiva es una hora de la noche:
+    de las 23:00 a las 09:00 del día siguiente, y vuelta a la noche para las preguntas.
+    Teclas: flechas, espacio o Av Pág/Re Pág (el mando de presentaciones) · Inicio/Fin · N notas · F pantalla completa
+    · B pantalla en negro · T pone el cronómetro a cero · ? ayuda. Sin JavaScript se lee todo seguido, como un documento.
+  -->
+  <a class="salto" href="#diapositivas">Saltar a las diapositivas</a>
+
+  <div class="pres__cielo" aria-hidden="true"></div>
+  <div class="pres__escena" aria-hidden="true"></div>
+  <p class="pres__hora" aria-hidden="true"><span class="pres__hora-num">23:00</span><span class="pres__hora-dato">Anochece</span></p>
+
+  <header class="pres__barra">
+    <a class="pres__logo" href="index.html" aria-label="KAIRON, volver a la web">
+      <img class="pres__logo-noche" src="img/relieve/kairon-relieve-horizontal.png" width="389" height="104" alt="KAIRON">
+      <img class="pres__logo-dia" src="img/kairon-logo-horizontal-oro_oscuro-440.png" width="440" height="131" alt="" aria-hidden="true">
+    </a>
+    <p class="pres__titulo-doc">El momento justo <span>· Modo presentación</span></p>
+    <p class="pres__cuenta" aria-live="polite"><span class="pres__cuenta-n">1</span> / <span class="pres__cuenta-t">12</span></p>
+    <nav class="pres__controles" aria-label="Controles de la presentación">
+      <button type="button" class="pres__boton" data-accion="anterior" aria-label="Diapositiva anterior">←</button>
+      <button type="button" class="pres__boton" data-accion="siguiente" aria-label="Diapositiva siguiente">→</button>
+      <button type="button" class="pres__boton" data-accion="notas" aria-pressed="false" aria-controls="notas">Notas <kbd>N</kbd></button>
+      <button type="button" class="pres__boton" data-accion="pantalla">Pantalla completa <kbd>F</kbd></button>
+      <button type="button" class="pres__boton" data-accion="ayuda" aria-controls="ayuda" aria-expanded="false">Ayuda <kbd>?</kbd></button>
+      <a class="pres__boton" href="index.html">Salir</a>
+    </nav>
+  </header>
+
+  <main id="diapositivas" class="pres__diapos" tabindex="-1">
+
+    <!-- ===================== 1 · PORTADA ===================== -->
+    <section class="diapo diapo--portada" id="d1" data-hora="23:00" data-dato="Anochece" data-tono="0" data-escena="portada"
+      data-quien="Dani" data-dura="30" data-fin="30" aria-labelledby="d1-t">
+      <div class="diapo__dentro">
+        <p class="diapo__antetitulo" data-entra>KAIRON · SOC gestionado para particulares y empresas</p>
+        <h1 class="diapo__titular" id="d1-t" data-parte>La seguridad no espera. <em>Nosotros tampoco.</em></h1>
+        <p class="portada__nombres" data-entra>Antonia Lorena Cracana <span>·</span> João Daniel de Paiva Oliveira</p>
+        <p class="portada__curso" data-entra>2.º SMX · Digitech Barcelona · Proyecto intermodular · Diciembre de 2026</p>
+      </div>
+      <img class="portada__emblema" data-emblema src="img/kairon-emblema-dorado.png" width="640" height="599" alt="">
+      <div class="notas" hidden>
+        <p><b>D:</b> Buenos días. Somos Lorena y Dani, y os presentamos KAIRON, nuestro proyecto intermodular. KAIRON es una empresa ficticia de ciberseguridad: un SOC gestionado que vigila los equipos de sus clientes, detecta los ataques a tiempo y responde en el momento justo. Lorena os cuenta de dónde viene el nombre.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 2 · KAIROS ===================== -->
+    <section class="diapo" id="d2" data-hora="23:20" data-dato="Primera ronda" data-tono="0.4" data-escena="kairos"
+      data-quien="Lorena" data-dura="60" data-fin="90" aria-labelledby="d2-t">
+      <div class="diapo__dentro">
+        <p class="diapo__antetitulo" data-entra>De dónde viene el nombre</p>
+        <h2 class="diapo__titulo" id="d2-t" data-parte>Dos palabras para el tiempo</h2>
+        <div class="dos">
+          <div class="dos__una" data-entra>
+            <p class="dos__palabra">Chronos <span lang="grc">χρόνος</span></p>
+            <p>El tiempo que pasa. Se mide, se suma y nunca se detiene. Juega a favor del atacante al que nadie ha visto.</p>
+          </div>
+          <div class="dos__una dos__una--oro" data-entra>
+            <p class="dos__palabra">Kairos <span lang="grc">καιρός</span></p>
+            <p>El instante oportuno. No se mide: se aprovecha o se pierde. Por eso nos llamamos <b>KAIRON</b>.</p>
+          </div>
+        </div>
+        <figure class="regla" data-entra>
+          <div class="regla__marcas" aria-hidden="true"></div>
+          <figcaption>Sesenta marcas iguales y una distinta. En seguridad, el instante dura minutos.</figcaption>
+        </figure>
+      </div>
+      <div class="notas" hidden>
+        <p><b>L:</b> Los griegos tenían dos palabras para el tiempo. <i>Chronos</i> es el tiempo que pasa, el del reloj. <i>Kairos</i> es el instante oportuno, el momento en que un gesto pequeño lo cambia todo. A Kairos lo pintaban como un joven con alas y un mechón en la frente: solo se le puede agarrar cuando pasa.</p>
+        <p>En seguridad pasa lo mismo. Entre que alguien entra y hace daño hay un margen de minutos. Dentro de ese margen se le para; fuera, solo queda reparar. Por eso nos llamamos KAIRON.</p>
+        <p class="notas__accion">Señalar la regla: sesenta marcas iguales y una distinta.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 3 · LA NECESIDAD ===================== -->
+    <section class="diapo" id="d3" data-hora="23:48" data-dato="Nadie vigila" data-tono="0.9" data-escena="necesidad"
+      data-quien="Lorena" data-dura="60" data-fin="150" aria-labelledby="d3-t">
+      <div class="diapo__dentro diapo__dentro--dos">
+        <div>
+          <p class="diapo__antetitulo" data-entra>La necesidad</p>
+          <h2 class="diapo__titulo" id="d3-t" data-parte>Los mismos ataques. <em>Nadie vigilando.</em></h2>
+          <p class="diapo__texto" data-entra>Particulares, autónomos y pymes sufren los mismos ataques que una gran empresa, pero no pueden pagar un equipo de seguridad propio. Si nadie vigila, el ataque se descubre cuando ya ha hecho daño.</p>
+          <ul class="amenazas">
+            <li data-entra><b>Ransomware</b> Cifra los equipos y pide un rescate</li>
+            <li data-entra><b>Phishing</b> Un correo falso y un clic</li>
+            <li data-entra><b>Fuerza bruta</b> Probar contraseñas hasta acertar</li>
+          </ul>
+        </div>
+        <article class="ficha" data-entra aria-label="Cliente tipo: Marta (ficticia)">
+          <p class="ficha__tipo">Cliente tipo · ficticia</p>
+          <p class="ficha__nombre">Marta, 45 años</p>
+          <p>Directora administrativa de una logística de 60 empleados en Barcelona. Sin nadie de seguridad.</p>
+          <dl>
+            <dt>Teme</dt><dd>Un ransomware que pare la empresa. Incumplir el RGPD.</dd>
+            <dt>Busca</dt><dd>Claridad sin jerga, precios previsibles y que alguien responda rápido.</dd>
+          </dl>
+        </article>
+      </div>
+      <div class="notas" hidden>
+        <p><b>L:</b> Las pymes sufren los mismos ataques que las grandes empresas: ransomware, phishing y fuerza bruta. La diferencia es que no pueden pagar un equipo de seguridad propio, así que nadie vigila y el ataque se descubre cuando ya ha hecho daño.</p>
+        <p>Para no hablar en abstracto, nos inventamos una clienta: Marta, directora administrativa de una empresa de logística de 60 empleados en Barcelona. Le da miedo que un ransomware pare la empresa y no cumplir el RGPD. Quiere claridad, precios previsibles y que alguien responda rápido. Dani os cuenta qué le ofrecemos.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 4 · TRES OFICIOS ===================== -->
+    <section class="diapo" id="d4" data-hora="00:30" data-dato="La guardia" data-tono="1" data-escena="oficios"
+      data-quien="Dani" data-dura="90" data-fin="240" aria-labelledby="d4-t">
+      <div class="diapo__dentro">
+        <p class="diapo__antetitulo" data-entra>Qué hacemos</p>
+        <h2 class="diapo__titulo" id="d4-t" data-parte>Tres oficios. <em>Siempre en este orden.</em></h2>
+        <p class="diapo__texto" data-entra>Un SOC gestionado: lo hacemos igual para un portátil que para sesenta.</p>
+        <ol class="oficios3">
+          <li data-entra>
+            <span class="oficios3__n">I</span>
+            <h3>Detectar</h3>
+            <p>Un agente en cada equipo envía su actividad al SOC. Reglas propias de Wazuh separan el ruido de lo que importa.</p>
+            <p class="etiqueta">Wazuh · reglas propias</p>
+          </li>
+          <li data-entra>
+            <span class="oficios3__n">II</span>
+            <h3>Responder</h3>
+            <p>El bloqueo automático frena al atacante en segundos. Después se recogen las pruebas con cadena de custodia.</p>
+            <p class="etiqueta">Bloqueo · cadena de custodia</p>
+          </li>
+          <li data-entra>
+            <span class="oficios3__n">III</span>
+            <h3>Demostrar</h3>
+            <p>Un informe con la cronología, lo que se hizo y cómo evitar que se repita. Claro para dirección y útil en una auditoría.</p>
+            <p class="etiqueta">Informe · RGPD</p>
+          </li>
+        </ol>
+      </div>
+      <div class="notas" hidden>
+        <p><b>D:</b> Nuestra respuesta es un SOC gestionado: el cliente paga una cuota y nosotros vigilamos. Hacemos tres cosas, siempre en este orden.</p>
+        <p><b>Detectar:</b> un agente de Wazuh en cada equipo, con reglas propias. <b>Responder:</b> la respuesta activa bloquea la IP atacante en segundos. Después recogemos las pruebas con cadena de custodia: hora UTC, número de caso y huella SHA-256. <b>Demostrar:</b> un informe claro que le sirve a la dirección y en una auditoría.</p>
+        <p>Todo es software libre, así que no pagamos licencias.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 5 · PRECIOS ===================== -->
+    <section class="diapo" id="d5" data-hora="01:40" data-dato="Las cuentas" data-tono="1" data-escena="precios"
+      data-quien="Dani" data-dura="90" data-fin="330" aria-labelledby="d5-t">
+      <div class="diapo__dentro">
+        <p class="diapo__antetitulo" data-entra>Planes</p>
+        <h2 class="diapo__titulo" id="d5-t" data-parte>Precios que se entienden.</h2>
+        <p class="diapo__texto" data-entra>Cuota mensual por equipo. Sin permanencia. Lo que Marta pidió: saber cuánto paga.</p>
+        <ul class="planes">
+          <li data-entra>
+            <h3>Vigía</h3>
+            <p class="planes__precio"><b data-cifra="9.90">9,90</b> € <span>equipo / mes</span></p>
+            <p>Vigilancia 24 h y alertas.</p>
+            <p class="planes__dato">Analista en 2 días laborables</p>
+          </li>
+          <li class="planes__elegido" data-entra>
+            <p class="planes__sello">El más elegido</p>
+            <h3>Centinela</h3>
+            <p class="planes__precio"><b data-cifra="24.90">24,90</b> € <span>equipo / mes</span></p>
+            <p>Añade la respuesta automática.</p>
+            <p class="planes__dato">Analista en 24 h</p>
+          </li>
+          <li data-entra>
+            <h3>Guardián</h3>
+            <p class="planes__precio"><b data-cifra="64.90">64,90</b> € <span>equipo / mes</span></p>
+            <p>Análisis forense incluido.</p>
+            <p class="planes__dato">Analista en 4 h</p>
+          </li>
+          <li data-entra>
+            <h3>Égida</h3>
+            <p class="planes__precio"><small>desde</small> <b data-cifra="590">590</b> € <span>al mes + IVA</span></p>
+            <p>Equipo dedicado, de 10 a 100 equipos.</p>
+            <p class="planes__dato">Analista en 1 h</p>
+          </li>
+        </ul>
+        <p class="diapo__pie" data-entra>Ejemplo: 60 equipos en Égida = <b>1.010 €/mes</b>. Con 19 clientes Vigía se cubren los costes fijos. <span>Precios de una empresa ficticia, para el proyecto.</span></p>
+      </div>
+      <div class="notas" hidden>
+        <p><b>D:</b> Cuatro planes y una regla: se paga por equipo y al mes, sin permanencia.</p>
+        <p><b>Vigía</b>, 9,90 €: vigilancia y alertas. <b>Centinela</b>, 24,90 €: añade la respuesta automática. Es el que le recomendaríamos a Marta. <b>Guardián</b>, 64,90 €: incluye el análisis forense. <b>Égida</b>, desde 590 € más IVA: un equipo dedicado para empresas de 10 a 100 equipos.</p>
+        <p>Para la empresa de Marta, con 60 equipos en Égida, salen 1.010 € al mes. Y con 19 clientes Vigía ya cubrimos los costes fijos. Son precios de una empresa ficticia, pero las cuentas cuadran.</p>
+        <p class="notas__accion">Si vamos tarde: decir solo la regla, Centinela y la cifra de Marta.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 6 · EL INSTANTE ===================== -->
+    <section class="diapo diapo--instante" id="d6" data-hora="03:07" data-dato="El instante" data-tono="1" data-escena="instante"
+      data-quien="Lorena" data-dura="60" data-fin="390" aria-labelledby="d6-t">
+      <p class="instante__fondo" aria-hidden="true">03:07</p>
+      <div class="diapo__dentro">
+        <p class="diapo__antetitulo" data-entra>Caso de ejemplo · tiempos objetivo del laboratorio</p>
+        <h2 class="diapo__titulo" id="d6-t" data-parte>El instante.</h2>
+        <p class="diapo__texto" data-entra>Alguien prueba contraseñas contra el servidor de Marta. Nadie de la empresa está despierto.</p>
+        <ol class="cronologia">
+          <li data-paso="0"><span class="cronologia__t">03:07:00</span><b>5 intentos fallidos</b><span>Wazuh ve la fuerza bruta desde una misma IP. <i class="intentos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i></span></li>
+          <li data-paso="1"><span class="cronologia__t">+38 s</span><b>Alerta</b><span>Objetivo: menos de 60 s.</span></li>
+          <li data-paso="2"><span class="cronologia__t">+24 s</span><b>Bloqueo automático</b><span>La IP queda fuera. Objetivo: 30 s o menos.</span></li>
+          <li data-paso="3"><span class="cronologia__t">+10 min</span><b>Desbloqueo</b><span>Caduca solo; las pruebas ya están guardadas.</span></li>
+        </ol>
+        <button type="button" class="pres__repetir" data-accion="repetir">Repetir el instante</button>
+      </div>
+      <div class="notas" hidden>
+        <p><b>L:</b> Este es el momento que da nombre a KAIRON. A las 03:07 alguien prueba contraseñas contra un servidor de Marta. Al quinto intento fallido desde la misma IP, Wazuh lo detecta.</p>
+        <p>Nuestro objetivo es que la alerta salte en menos de un minuto y que el bloqueo llegue en 30 segundos o menos. A los 10 minutos el bloqueo caduca solo, pero las pruebas ya están guardadas. Son tiempos objetivo del laboratorio; los que midamos de verdad irán en la memoria. Dani os lo enseña en directo.</p>
+        <p class="notas__accion">El paisaje cuenta lo mismo: la luz roja (el intruso), cinco disparos, la cadena de balizas hasta KAIRON y el cerco de oro que se cierra.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 7 · DEMO ===================== -->
+    <section class="diapo" id="d7" data-hora="03:08" data-dato="En directo" data-tono="1.15" data-escena="demo"
+      data-quien="Dani maneja la web, Lorena narra" data-dura="180" data-fin="570" aria-labelledby="d7-t">
+      <div class="diapo__dentro">
+        <p class="diapo__antetitulo" data-entra>Dani y Lorena · demo en directo</p>
+        <h2 class="diapo__titulo" id="d7-t" data-parte>Demo: lo vemos en directo.</h2>
+        <ol class="demo">
+          <li data-entra>
+            <a href="index.html" target="_blank" rel="noopener">
+              <span class="demo__n">1</span><b>Portada</b><span>La web de KAIRON, tal como la ve Marta.</span>
+            </a>
+          </li>
+          <li data-entra>
+            <a href="index.html#incidente" target="_blank" rel="noopener">
+              <span class="demo__n">2</span><b>Simular un ataque</b><span>Pulsa <kbd>A</kbd> en la portada: llegan los intentos fallidos y salta la alerta.</span>
+            </a>
+          </li>
+          <li data-entra>
+            <a href="incidente.html" target="_blank" rel="noopener">
+              <span class="demo__n">3</span><b>Anatomía del ataque</b><span>Qué pasó, minuto a minuto.</span>
+            </a>
+          </li>
+          <li data-entra>
+            <a href="informe.html" target="_blank" rel="noopener">
+              <span class="demo__n">4</span><b>Informe KAIRON-0428</b><span>Cronología y SHA-256 de cada prueba.</span>
+            </a>
+          </li>
+        </ol>
+        <p class="diapo__pie" data-entra><b>Atajos de la web:</b> <kbd>A</kbd> simula el ataque · <kbd>E</kbd> página del equipo · <kbd>↓</kbd>/<kbd>↑</kbd> cambian de sección · <kbd>?</kbd> ayuda. También está el SOC simulado en <a href="soc.html" target="_blank" rel="noopener">soc.html</a>. <span>Datos simulados · no es un cliente real.</span></p>
+      </div>
+      <div class="notas" hidden>
+        <p class="notas__accion">Las cuatro tarjetas abren la web en otra pestaña. Al acabar, volver a esta pestaña y pasar a la 8.</p>
+        <p><b>1 · D</b> (portada, mover el ratón): Esta es la web de KAIRON, la cara pública de la empresa.</p>
+        <p><b>2 · L</b> (pulsar <kbd>A</kbd> o «Simular un ataque»): Esto es lo que vería nuestro SOC: los intentos fallidos, la alerta, el bloqueo de la IP y las pruebas que se van guardando con su huella.</p>
+        <p><b>3 · L</b> (anatomía del ataque): Aquí está el mismo caso contado minuto a minuto, también desde lo que ve el cliente.</p>
+        <p><b>4 · D</b> (informe KAIRON-0428, bajar a la tabla de pruebas): Y esto es lo que recibe Marta: cada prueba con su hora UTC y su SHA-256. Es justo lo que generará nuestra herramienta forense.</p>
+        <p><b>5 · D</b> (volver aquí): Todo lo que habéis visto son datos simulados. Ahora, cómo lo vamos a hacer de verdad.</p>
+        <p class="notas__accion">Si algo falla: no se arregla en directo. «Os lo enseño con capturas»: ir al respaldo (13–16) con <kbd>Fin</kbd> y volver a la 8.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 8 · LABORATORIO ===================== -->
+    <section class="diapo" id="d8" data-hora="06:45" data-dato="Amanece" data-tono="2.55" data-escena="laboratorio"
+      data-quien="Lorena" data-dura="90" data-fin="660" aria-labelledby="d8-t">
+      <div class="diapo__dentro diapo__dentro--dos">
+        <div>
+          <p class="diapo__antetitulo" data-entra>Cómo lo haremos de verdad</p>
+          <h2 class="diapo__titulo" id="d8-t" data-parte>El laboratorio: <em>un SOC en dos PC.</em></h2>
+          <p class="diapo__texto" data-entra>Una red aislada donde atacar de verdad sin tocar nada de fuera.</p>
+          <ul class="cifras">
+            <li data-entra><b data-cifra="0">0</b> € en licencias</li>
+            <li data-entra><b data-cifra="2">2</b> PC de 16 GB</li>
+            <li data-entra><b data-cifra="5">5</b> máquinas virtuales</li>
+            <li data-entra><b data-cifra="4">4</b> redes</li>
+          </ul>
+        </div>
+        <figure class="topologia" data-entra>
+          <div class="topologia__pc">
+            <p class="topologia__nombre">PC-A · Lorena</p>
+            <p class="topologia__vm topologia__vm--oro">Wazuh <span>el SOC que mira</span></p>
+          </div>
+          <div class="topologia__cable" aria-hidden="true"><i></i></div>
+          <div class="topologia__pc">
+            <p class="topologia__nombre">PC-B · Dani</p>
+            <p class="topologia__vm topologia__vm--oro">pfSense <span>cortafuegos</span></p>
+            <p class="topologia__vm">Ubuntu <span>servidor</span></p>
+            <p class="topologia__vm">Windows <span>puesto</span></p>
+            <p class="topologia__vm topologia__vm--rojo">Kali <span>atacante</span></p>
+          </div>
+          <figcaption>Topología del laboratorio · plan. Entre los dos: un cable directo, sin salida a internet.</figcaption>
+        </figure>
+      </div>
+      <div class="notas" hidden>
+        <p><b>L:</b> Para demostrarlo de verdad estamos montando un laboratorio. Cero euros en licencias: todo es software libre. Dos PC de 16 GB, cinco máquinas virtuales y cuatro redes separadas.</p>
+        <p>En mi PC va Wazuh, que es el SOC que vigila. En el de Dani van el firewall pfSense, un servidor Ubuntu, un Windows y la máquina atacante, Kali. Los unimos con un cable directo, así la red está aislada y nada sale a internet. Los ataques solo se lanzan ahí dentro.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 9 · LA HERRAMIENTA FORENSE ===================== -->
+    <section class="diapo" id="d9" data-hora="07:30" data-dato="Las pruebas" data-tono="3.05" data-escena="forense"
+      data-quien="Lorena y Dani" data-dura="90" data-fin="750" aria-labelledby="d9-t">
+      <div class="diapo__dentro diapo__dentro--dos">
+        <div>
+          <p class="diapo__antetitulo" data-entra>Herramienta forense propia en Python</p>
+          <h2 class="diapo__titulo" id="d9-t" data-parte>Lo que no se puede demostrar, <em>no ha pasado.</em></h2>
+          <p class="diapo__texto" data-entra>Recoge las pruebas y las sella.</p>
+          <ol class="modulos">
+            <li data-entra><span>01</span> Procesos</li>
+            <li data-entra><span>02</span> Conexiones de red</li>
+            <li data-entra><span>03</span> Usuarios e inicios de sesión</li>
+            <li data-entra><span>04</span> Persistencia</li>
+          </ol>
+          <p class="diapo__pie" data-entra><b>Cada prueba lleva</b> hora UTC · número de caso · SHA-256. Salida en JSON y Markdown.</p>
+        </div>
+        <figure class="parte" data-entra>
+          <figcaption>Parte de la noche · Caso KAIRON-0428</figcaption>
+          <table>
+            <thead><tr><th scope="col">Hora UTC</th><th scope="col">Prueba</th><th scope="col">SHA-256</th></tr></thead>
+            <tbody>
+              <tr><td>02:07:38</td><td>Alerta</td><td><code data-hash>a41f…07c2</code></td></tr>
+              <tr><td>02:08:02</td><td>Bloqueo</td><td><code data-hash>6be9…d310</code></td></tr>
+              <tr><td>02:18:02</td><td>Desbloqueo</td><td><code data-hash>0c7a…5e9b</code></td></tr>
+              <tr><td>08:14:20</td><td>Registros</td><td><code data-hash>e2d4…18af</code></td></tr>
+            </tbody>
+          </table>
+          <p class="parte__firma">Revisado a las 09:14. No hubo acceso.</p>
+          <p class="parte__sello" aria-label="Sello: ejemplo">Ejemplo</p>
+        </figure>
+      </div>
+      <div class="notas" hidden>
+        <p><b>L:</b> En forense hay una regla: lo que no se puede demostrar, no ha pasado. Por eso hacemos una herramienta en Python, yo en la parte forense y Dani en el código.</p>
+        <p><b>D:</b> Tiene cuatro módulos: procesos, conexiones de red, usuarios e inicios de sesión, y persistencia. Cada prueba lleva la hora UTC, el número de caso y su SHA-256, y el resultado sale en JSON y en Markdown.</p>
+        <p><b>L:</b> A la derecha tenéis el parte de una noche de ejemplo: alerta, bloqueo, desbloqueo y registros, cada uno con su huella. Revisado a las 09:14: no hubo acceso.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 10 · ESTADO Y PLAN ===================== -->
+    <section class="diapo diapo--dia" id="d10" data-hora="09:00" data-dato="A plena luz" data-tono="4" data-escena="estado"
+      data-quien="Dani" data-dura="90" data-fin="840" aria-labelledby="d10-t">
+      <div class="diapo__dentro">
+        <p class="diapo__antetitulo" data-entra>Estado a 17-12-2026</p>
+        <h2 class="diapo__titulo" id="d10-t" data-parte>Dónde estamos y qué falta.</h2>
+        <p class="diapo__texto" data-entra>Un TFG pequeño y terminado, mejor que uno grande a medias.</p>
+        <div class="estado">
+          <div class="estado__col estado__col--hecho" data-entra>
+            <h3>Hecho</h3>
+            <ul><li>Planificación (cap. 1 a 3)</li><li>Web corporativa KAIRON</li><li>VM del servidor Linux (Ubuntu)</li></ul>
+          </div>
+          <div class="estado__col estado__col--empezado" data-entra>
+            <h3>Empezado</h3>
+            <ul><li>El laboratorio: 1 de 5 máquinas virtuales</li></ul>
+            <p class="estado__barra" aria-hidden="true"><i></i></p>
+          </div>
+          <div class="estado__col" data-entra>
+            <h3>Por hacer</h3>
+            <ul><li>pfSense y las 4 redes</li><li>Wazuh y sus agentes</li><li>Ataques y respuesta activa</li><li>Herramienta forense en Python</li><li>Windows y Kali</li></ul>
+          </div>
+        </div>
+        <ol class="hitos" data-entra>
+          <li><time>21 dic</time> pfSense listo</li>
+          <li><time>15 ene</time> Agentes de Wazuh</li>
+          <li><time>22 ene</time> Fuerza bruta detectada · herramienta 4 módulos</li>
+          <li class="hitos__corte"><time>29 ene</time> <b>Ataque 2 y bloqueo · corte de alcance</b></li>
+          <li><time>12 feb</time> 3 ensayos · v1.0</li>
+          <li><time>19 feb</time> Memoria al tutor</li>
+          <li><time>1 mar</time> Entrega</li>
+        </ol>
+        <p class="corte" data-entra><b>Regla de corte · 29 ene</b> Lo que no funcione ese día se quita, no se arregla a última hora.</p>
+      </div>
+      <div class="notas" hidden>
+        <p><b>D:</b> Os contamos con sinceridad dónde estamos.</p>
+        <p><b>Hecho:</b> la planificación (capítulos 1 a 3 de la memoria), la web de KAIRON y la máquina virtual del servidor Linux. <b>Empezado:</b> el laboratorio, con una de las cinco máquinas. <b>Por hacer:</b> pfSense y las cuatro redes, Windows y Kali, Wazuh con sus agentes, los ataques con respuesta activa y la herramienta forense.</p>
+        <p>Tenemos hitos semanales. El más importante es el 29 de enero: ese día hacemos el corte de alcance y lo que no funcione se quita. Preferimos un proyecto pequeño y terminado a uno grande a medias.</p>
+        <p class="notas__accion">Estado a 17-12-2026. Si avanzáis antes de presentar, actualizad esta diapositiva (presentacion.html) y el guion.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 11 · RIESGOS ===================== -->
+    <section class="diapo diapo--dia" id="d11" data-hora="09:40" data-dato="Plan B" data-tono="4" data-escena="riesgos"
+      data-quien="Lorena" data-dura="45" data-fin="885" aria-labelledby="d11-t">
+      <div class="diapo__dentro">
+        <p class="diapo__antetitulo" data-entra>Los cinco riesgos altos de los 16 que evaluamos en el capítulo 3</p>
+        <h2 class="diapo__titulo" id="d11-t" data-parte>Lo que puede salir mal, <em>y qué haremos.</em></h2>
+        <table class="riesgos">
+          <thead><tr><th scope="col">Riesgo</th><th scope="col">Prob. × Impacto</th><th scope="col">Qué haremos</th></tr></thead>
+          <tbody>
+            <tr data-entra><th scope="row">Retraso acumulado</th><td><span class="nivel nivel--alta">Alta</span> × <span class="nivel nivel--alto">Alto</span></td><td>Hitos semanales y corte de alcance el 29 de enero.</td></tr>
+            <tr data-entra><th scope="row">Wazuh o sus agentes no conectan</th><td><span class="nivel">Media</span> × <span class="nivel nivel--alto">Alto</span></td><td>Usar la OVA oficial y abrir los puertos 1514 y 1515.</td></tr>
+            <tr data-entra><th scope="row">Falla el cable entre los dos PC</th><td><span class="nivel">Media</span> × <span class="nivel nivel--alto">Alto</span></td><td>Probarlo el 8 de enero, con tiempo para cambiarlo.</td></tr>
+            <tr data-entra><th scope="row">Caduca la evaluación de Windows</th><td><span class="nivel">Media</span> × <span class="nivel">Medio</span></td><td>Instalarlo tarde y guardar instantáneas.</td></tr>
+            <tr data-entra><th scope="row">Falla la demo en directo</th><td><span class="nivel">Media</span> × <span class="nivel nivel--alto">Alto</span></td><td>Tres ensayos, vídeo de 3 minutos y capturas.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notas" hidden>
+        <p><b>L:</b> Evaluamos 16 riesgos y aquí están los cinco más altos. El mayor es el retraso, y para eso están los hitos semanales y el corte del 29 de enero. Si Wazuh o sus agentes no conectan, usamos la máquina virtual oficial y abrimos los puertos 1514 y 1515. Windows lo instalamos tarde para que no caduque la evaluación. Y si la demo falla, tenemos ensayos, un vídeo y capturas.</p>
+        <p class="notas__accion">Si vamos tarde: solo la primera y la última frase.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 12 · CIERRE ===================== -->
+    <section class="diapo diapo--cierre" id="d12" data-hora="22:59" data-dato="Vuelve la noche" data-tono="0" data-escena="cierre"
+      data-quien="Lorena y Dani" data-dura="15" data-fin="900" aria-labelledby="d12-t">
+      <div class="diapo__dentro">
+        <img class="cierre__emblema" data-emblema src="img/kairon-emblema-dorado.png" width="640" height="599" alt="Emblema de KAIRON">
+        <h2 class="diapo__titular" id="d12-t" data-parte>¿Preguntas?</h2>
+        <p class="cierre__lema" data-entra>Detectar a tiempo y actuar en el momento justo.</p>
+        <ul class="cierre__equipo">
+          <li data-entra><b>Antonia Lorena Cracana</b> Ciberseguridad y análisis forense</li>
+          <li data-entra><b>João Daniel de Paiva Oliveira</b> Desarrollo web y sistemas</li>
+        </ul>
+        <p class="portada__curso" data-entra>2.º SMX · Digitech Barcelona · Proyecto intermodular</p>
+      </div>
+      <div class="notas" hidden>
+        <p><b>L:</b> Kairos era el dios del momento justo: solo se le puede agarrar cuando pasa. Eso es KAIRON: detectar a tiempo y actuar en el momento justo.</p>
+        <p><b>D:</b> Muchas gracias. ¿Tenéis alguna pregunta?</p>
+        <p class="notas__accion">Preguntas: lo de sistemas y forense, Lorena; lo de código y web, Dani. Las respuestas cortas están en el guion.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 13–16 · RESPALDO (si falla la demo) ===================== -->
+    <section class="diapo diapo--respaldo" id="d13" data-hora="03:08" data-dato="Respaldo" data-tono="1" data-escena="respaldo"
+      data-quien="Dani" data-respaldo aria-labelledby="d13-t">
+      <div class="diapo__dentro">
+        <p class="diapo__antetitulo" data-entra>Respaldo 1 de 4 · si falla la demo</p>
+        <h2 class="diapo__titulo" id="d13-t" data-parte>La portada de KAIRON</h2>
+        <figure class="captura" data-entra><img src="img/presentacion/01-portada.jpg" width="1440" height="900" loading="lazy" alt="Captura de la portada de la web de KAIRON: el territorio de noche y el titular «La seguridad no espera. Nosotros tampoco.»"></figure>
+      </div>
+      <div class="notas" hidden><p><b>D:</b> Esta es la web de KAIRON, la cara pública de la empresa. Es lo que ve Marta cuando nos busca.</p></div>
+    </section>
+
+    <section class="diapo diapo--respaldo" id="d14" data-hora="03:08" data-dato="Respaldo" data-tono="1" data-escena="respaldo"
+      data-quien="Lorena" data-respaldo aria-labelledby="d14-t">
+      <div class="diapo__dentro">
+        <p class="diapo__antetitulo" data-entra>Respaldo 2 de 4</p>
+        <h2 class="diapo__titulo" id="d14-t" data-parte>El ataque simulado</h2>
+        <figure class="captura" data-entra><img src="img/presentacion/02-ataque.jpg" width="1440" height="900" loading="lazy" alt="Captura del ataque simulado en la portada a las 03:07:48: el cerco de oro se cierra alrededor del servidor y la IP del intruso queda fuera."></figure>
+      </div>
+      <div class="notas" hidden><p><b>L:</b> Esto es lo que vería nuestro SOC: los intentos fallidos, la alerta, el bloqueo de la IP y las pruebas que se van guardando con su huella.</p></div>
+    </section>
+
+    <section class="diapo diapo--respaldo" id="d15" data-hora="03:08" data-dato="Respaldo" data-tono="1" data-escena="respaldo"
+      data-quien="Lorena" data-respaldo aria-labelledby="d15-t">
+      <div class="diapo__dentro">
+        <p class="diapo__antetitulo" data-entra>Respaldo 3 de 4</p>
+        <h2 class="diapo__titulo" id="d15-t" data-parte>Anatomía del ataque</h2>
+        <figure class="captura" data-entra><img src="img/presentacion/03-incidente.jpg" width="1440" height="900" loading="lazy" alt="Captura de la página del incidente: «Del clic al informe, en cinco momentos», empezando por la entrada del correo falso."></figure>
+      </div>
+      <div class="notas" hidden><p><b>L:</b> Aquí está el mismo caso contado minuto a minuto, también desde lo que ve el cliente.</p></div>
+    </section>
+
+    <section class="diapo diapo--respaldo" id="d16" data-hora="03:08" data-dato="Respaldo" data-tono="1" data-escena="respaldo"
+      data-quien="Dani" data-respaldo aria-labelledby="d16-t">
+      <div class="diapo__dentro">
+        <p class="diapo__antetitulo" data-entra>Respaldo 4 de 4</p>
+        <h2 class="diapo__titulo" id="d16-t" data-parte>Informe KAIRON-0428</h2>
+        <figure class="captura" data-entra><img src="img/presentacion/04-informe.jpg" width="1440" height="900" loading="lazy" alt="Captura del informe del caso KAIRON-0428: la tabla «Cada prueba, con su huella», con la hora UTC y el SHA-256 de cada evidencia."></figure>
+      </div>
+      <div class="notas" hidden>
+        <p><b>D:</b> Y esto es lo que recibe Marta: cada prueba con su hora UTC y su SHA-256. Es justo lo que generará nuestra herramienta forense. Todo son datos simulados. Ahora, cómo lo vamos a hacer de verdad.</p>
+        <p class="notas__accion">Volver a la 8 (tecla <kbd>8</kbd> y <kbd>Intro</kbd>, o «Ir a la 8» en las notas).</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- El reloj de los 15 minutos: dónde debería acabar cada diapositiva y por dónde vamos -->
+  <footer class="pres__pie" aria-hidden="true">
+    <div class="pres__regla">
+      <div class="pres__regla-marcas"></div>
+      <div class="pres__regla-plan"></div>
+      <div class="pres__regla-real"></div>
+    </div>
+  </footer>
+
+  <!-- Notas del orador: quién habla, cuánto dura, el texto del guion y el cronómetro -->
+  <aside class="pres__notas" id="notas" aria-label="Notas del orador" hidden>
+    <div class="notas__cabeza">
+      <p class="notas__quien"></p>
+      <p class="notas__tiempo"></p>
+    </div>
+    <p class="notas__reloj"><span class="notas__crono">0:00</span> <span class="notas__estado"></span></p>
+    <div class="notas__texto"></div>
+    <p class="notas__siguiente"></p>
+    <p class="notas__pie">
+      <button type="button" class="pres__boton" data-accion="crono">Cronómetro a cero <kbd>T</kbd></button>
+      <button type="button" class="pres__boton" data-accion="ir8">Ir a la 8</button>
+    </p>
+  </aside>
+
+  <!-- Ayuda -->
+  <div class="pres__ayuda" id="ayuda" role="dialog" aria-modal="false" aria-labelledby="ayuda-t" hidden>
+    <h2 id="ayuda-t">Cómo se pasa</h2>
+    <dl>
+      <dt><kbd>→</kbd> <kbd>Espacio</kbd> <kbd>Av Pág</kbd></dt><dd>Siguiente (también el mando de presentaciones)</dd>
+      <dt><kbd>←</kbd> <kbd>Re Pág</kbd></dt><dd>Anterior</dd>
+      <dt><kbd>Inicio</kbd> <kbd>Fin</kbd></dt><dd>Primera · respaldo (13–16)</dd>
+      <dt>número + <kbd>Intro</kbd></dt><dd>Ir a esa diapositiva (por ejemplo <kbd>8</kbd> <kbd>Intro</kbd>)</dd>
+      <dt><kbd>N</kbd></dt><dd>Notas del orador, con el guion y el cronómetro</dd>
+      <dt><kbd>T</kbd></dt><dd>Cronómetro a cero (arranca solo al pasar de la portada)</dd>
+      <dt><kbd>F</kbd></dt><dd>Pantalla completa</dd>
+      <dt><kbd>B</kbd></dt><dd>Pantalla en negro (otra vez para volver)</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Cierra las notas o esta ayuda</dd>
+    </dl>
+    <p>En el móvil: desliza a los lados. Con «menos movimiento» activado no hay animaciones.</p>
+    <button type="button" class="pres__boton" data-accion="ayuda">Cerrar</button>
+  </div>
+
+  <div class="pres__negro" hidden></div>
+
+  <script src="js/vendor/gsap.min.js?v=20261218" defer></script>
+  <script src="js/vendor/SplitText.min.js?v=20261218" defer></script>
+  <script src="js/vendor/ScrambleTextPlugin.min.js?v=20261218" defer></script>
+  <script src="js/vendor/three.min.js?v=20261218" defer></script>
+  <script src="js/noche-tierra.js?v=20261218" defer></script>
+  <script src="js/presentacion.js?v=20261218" defer></script>
+</body>
+</html>
