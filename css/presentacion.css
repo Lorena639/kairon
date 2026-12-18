@@ -3,6 +3,10 @@
    con la hora de cada diapositiva (js/presentacion.js). Sin JavaScript, las diapositivas se leen una tras otra.
    Medidas en vh/vw con topes para que quepan igual en un proyector de 1024×768 que en una pantalla 16:9. */
 
+/* Las páginas interiores piden transición de vista al navegar (css/legado.css); esta también, o el navegador
+   aborta la transición y deja un error en la consola al entrar desde ellas */
+@view-transition { navigation: auto; }
+
 /* ---------- 1. Lienzo ---------- */
 html.pres-js, html.pres-js body { height: 100%; overflow: hidden; }
 .pres { --tinta-pres: var(--marfil); --oro-pres: var(--oro); --linea-pres: rgba(212, 175, 122, 0.32); --panel: rgba(11, 15, 20, 0.62); color: var(--tinta-pres); background: var(--noche); }
@@ -47,13 +51,16 @@ html.pres-js, html.pres-js body { height: 100%; overflow: hidden; }
 .pres--cielo-claro .pres__barra, .pres--cielo-claro .pres__hora { color: var(--tinta); }
 .pres--cielo-claro .pres__logo .pres__logo-noche { opacity: 0; }
 .pres--cielo-claro .pres__logo .pres__logo-dia { opacity: 1; }
-.pres--alba:not(.pres--cielo-claro) .pres__cuenta-n { color: var(--oro); }
+.pres--alba:not(.pres--cielo-claro) .pres__cuenta-n { color: var(--oro-vivo); }
+.pres--cielo-claro .pres__cuenta-n { color: var(--tinta); }
 /* dentro de los paneles oscuros el dorado vuelve a ser el claro */
 .pres--alba .topologia { --oro-pres: var(--oro); }
 .pres--alba { --oro-pres: var(--oro-tinta); }
 .pres--alba .diapo__antetitulo { color: var(--tinta); }
 .pres--alba .diapo__titulo, .pres--alba .diapo__titular { color: var(--tinta); text-shadow: none; }
 .pres--alba .diapo__titulo em, .pres--alba .diapo__titular em { color: var(--oro-tinta); }
+/* al principio del alba el cielo aún es malva: ahí el dorado oscuro no llega a 3:1, así que todo el título va en tinta */
+.pres--alba:not(.pres--cielo-claro) .diapo__titulo em, .pres--alba:not(.pres--cielo-claro) .diapo__antetitulo { color: var(--tinta); }
 /* lo que cae sobre las sierras (claras al amanecer) va sobre un velo de noche, para que se lea siempre */
 .pres--alba .diapo__texto, .pres--alba .cifras, .pres--alba .modulos, .pres--alba .diapo__pie {
   width: fit-content;
@@ -93,7 +100,8 @@ html.pres-js, html.pres-js body { height: 100%; overflow: hidden; }
 .pres__titulo-doc span { opacity: 0.6; }
 .pres__cuenta { margin: 0 0 0 auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pres__cuenta-n { color: var(--oro-pres); font-size: 1.1em; }
-.pres__controles { display: flex; gap: 6px; flex-wrap: wrap; }
+.pres__controles { display: flex; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+@media (max-width: 1240px) { .pres__titulo-doc { display: none; } .pres__controles kbd { display: none; } }
 
 .pres__boton {
   display: inline-flex;
@@ -312,7 +320,7 @@ html.pres-js, html.pres-js body { height: 100%; overflow: hidden; }
 .estado__col--empezado li::marker { content: "◐  "; color: var(--oro-tinta); }
 .estado__barra { margin: 12px 0 0; height: 6px; background: rgba(18, 22, 29, 0.12); }
 .estado__barra i { display: block; width: 20%; height: 100%; background: var(--oro-oscuro); transform-origin: left; }
-.hitos { list-style: none; margin: clamp(12px, 2.2vh, 22px) 0 0; padding: 12px 14px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; font-size: clamp(0.78rem, 0.95vw, 0.95rem); line-height: 1.25; }
+.hitos { list-style: none; margin: clamp(12px, 2.2vh, 22px) 0 0; padding: 12px 14px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; font-size: clamp(0.88rem, 1vw, 1rem); line-height: 1.25; }
 .hitos li { position: relative; padding-top: 14px; border-top: 2px solid var(--linea-pres); }
 .hitos time { display: block; font-family: var(--f-dato); font-size: 0.85em; color: var(--oro-pres); }
 .hitos__corte { border-top-color: #a13b2f !important; }
@@ -433,7 +441,7 @@ html.pres-js, html.pres-js body { height: 100%; overflow: hidden; }
 @media (max-height: 760px) and (min-width: 901px) {
   .diapo { padding-top: 70px; padding-bottom: 50px; }
   .diapo__titulo { font-size: clamp(1.8rem, 3.8vw, 3.6rem); }
-  .hitos { font-size: 0.78rem; }
+  .hitos { font-size: 0.86rem; }
 }
 
 /* ---------- 9. Menos movimiento ---------- */

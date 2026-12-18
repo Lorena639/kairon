@@ -487,6 +487,7 @@
       if (panel && !panel.hidden) { notas(false); return; }
       return;
     }
+    if (negro && !negro.hidden && k !== "b" && k !== "B" && k !== ".") { ev.preventDefault(); return; } // en negro no se pasa por detrás
     if (/^[0-9]$/.test(k)) { numeroTecleado = (numeroTecleado + k).slice(-2); clearTimeout(tiempoNumero); tiempoNumero = setTimeout(() => { numeroTecleado = ""; }, 2000); return; }
     if (k === "Enter" && numeroTecleado) { ev.preventDefault(); ir(parseInt(numeroTecleado, 10) - 1); numeroTecleado = ""; return; }
     if ((k === " " || k === "Enter") && enControl) return; // el espacio y el Intro pulsan el botón o el enlace que tiene el foco
@@ -506,6 +507,17 @@
     }
   });
 
+  // Tras un clic con el ratón (o al volver de la pestaña de la demo) el foco vuelve a las diapositivas: si se quedara
+  // en un botón o en una tarjeta, Espacio pulsaría ese botón e Intro volvería a abrir la página, en vez de avanzar
+  const contenedor = $(".pres__diapos");
+  const soltarFoco = () => { if (contenedor) contenedor.focus({ preventScroll: true }); };
+  document.addEventListener("click", (ev) => {
+    if (ev.detail > 0 && ev.target.closest(".demo a, [data-accion], .diapo__pie a")) setTimeout(soltarFoco, 0);
+  });
+  document.addEventListener("visibilitychange", () => {
+    const a = document.activeElement;
+    if (document.visibilityState === "visible" && a && a.closest && a.closest(".diapo")) soltarFoco();
+  });
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-accion]");
     if (!b) return;

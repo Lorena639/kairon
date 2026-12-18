@@ -84,9 +84,9 @@ Nuestro objetivo es que la alerta salte en menos de un minuto y que el bloqueo l
 | 2 | Pulsar `A` o el botón «Simular un ataque». | **L:** Esto es lo que vería nuestro SOC: los intentos fallidos, la alerta, el bloqueo de la IP y las pruebas que se van guardando con su huella. |
 | 3 | Abrir la anatomía del ataque. | **L:** Aquí está el mismo caso contado minuto a minuto, también desde lo que ve el cliente. |
 | 4 | Abrir el informe KAIRON-0428 y bajar a la tabla de pruebas. | **D:** Y esto es lo que recibe Marta: cada prueba con su hora UTC y su SHA-256. Es justo lo que generará nuestra herramienta forense. |
-| 5 | Volver a la pestaña de la presentación. | **D:** Todo lo que habéis visto son datos simulados. Ahora, cómo lo vamos a hacer de verdad. |
+| 5 | Volver a la pestaña de la presentación y, si ha salido de pantalla completa, pulsar `F`. | **D:** Todo lo que habéis visto son datos simulados. Ahora, cómo lo vamos a hacer de verdad. |
 
-**Atajos de la web:** `A` simula el ataque · `P` modo presentación · `E` página del equipo · `↓`/`↑` cambian de sección · `Inicio`/`Fin` · `?` ayuda.
+**Atajos de la web:** `A` simula el ataque · `P` portada para proyector, con líneas más gruesas (no es el modo presentación) · `E` página del equipo · `↓`/`↑` cambian de sección · `Inicio`/`Fin` · `?` ayuda.
 
 **Si algo falla** (no carga, va lento o se cuelga): no se arregla en directo. **D:** «Os lo enseño con capturas». Ir a las diapositivas de respaldo 13–16 (`Fin`) y contar lo mismo con ellas; tienen sus notas. Después, volver a la 8 (`8` `Intro`).
 
