@@ -1,6 +1,7 @@
 # Guion de la presentación · KAIRON
 
-**Presentación de Canva:** «KAIRON · El momento justo» (12 diapositivas + 4 de respaldo al final).
+**Dónde se presenta:** desde la propia web, en el **modo presentación** (`presentacion.html`). Se llega pulsando el logo KAIRON de arriba a la izquierda → «Modo presentación». Son las mismas 12 diapositivas de este guion, más 4 de respaldo, sobre el paisaje animado de la portada.
+**Plan B:** la presentación de Canva «KAIRON · El momento justo» (PPTX y PDF exportados), con el mismo orden.
 **Duración:** 15 minutos, más las preguntas.
 **Quién habla:** Lorena (L) y Dani (D). El reparto es una propuesta y se puede cambiar.
 
@@ -14,11 +15,15 @@
 - [ ] Pulsar `?` y comprobar que los atajos de una tecla **no** están apagados.
 - [ ] Probar una vez `A` (simular ataque) y recargar la página para que la demo empiece limpia.
 - [ ] Abrir en otra pestaña `informe.html` por si hay que saltar directamente al informe.
-- [ ] Canva en modo presentación, en la diapositiva 1. Las 4 de respaldo (13–16) van al final.
+- [ ] Abrir `presentacion.html` (logo → «Modo presentación»), pulsar `F` para pantalla completa y dejarla en la diapositiva 1. Las 4 de respaldo (13–16) van al final, con `Fin`.
+- [ ] Probar el mando: `Av Pág`/`Re Pág` pasan las diapositivas. `N` abre las notas con este guion y el cronómetro (arranca solo al pasar de la portada).
+- [ ] Tener abierto el PDF de Canva por si el ordenador no puede con la animación.
 - [ ] Tener a mano el plan B: el vídeo de 3 minutos (cuando exista) y las diapositivas de respaldo.
 - [ ] Decidir quién pasa las diapositivas: propuesta, **quien no habla**.
 
-**Reloj:** cada bloque lleva la hora a la que debería acabar. Si al terminar la diapositiva 7 (demo) pasamos de 9:30, recortamos la 11.
+**Teclas del modo presentación:** `→`/espacio/`Av Pág` siguiente · `←`/`Re Pág` anterior · `Inicio` primera · `Fin` respaldo · número + `Intro` (por ejemplo `8` `Intro`) · `N` notas y cronómetro · `T` cronómetro a cero · `F` pantalla completa · `B` pantalla en negro · `?` ayuda · `Esc` cierra.
+
+**Reloj:** cada bloque lleva la hora a la que debería acabar. Las notas (`N`) dicen si vais tarde. Si al terminar la diapositiva 7 (demo) pasamos de 9:30, recortamos la 11.
 
 ---
 
@@ -71,7 +76,7 @@ Nuestro objetivo es que la alerta salte en menos de un minuto y que el bloqueo l
 
 ## 7 · Demo en directo · D maneja la web, L narra · 3:00 (acaba en 9:30)
 
-*(Cambiar del Canva al navegador.)*
+*(Las cuatro tarjetas de la diapositiva abren la web en otra pestaña. Al acabar, volver a la pestaña de la presentación.)*
 
 | Paso | Qué hace Dani | Qué dice |
 |---|---|---|
@@ -79,11 +84,11 @@ Nuestro objetivo es que la alerta salte en menos de un minuto y que el bloqueo l
 | 2 | Pulsar `A` o el botón «Simular un ataque». | **L:** Esto es lo que vería nuestro SOC: los intentos fallidos, la alerta, el bloqueo de la IP y las pruebas que se van guardando con su huella. |
 | 3 | Abrir la anatomía del ataque. | **L:** Aquí está el mismo caso contado minuto a minuto, también desde lo que ve el cliente. |
 | 4 | Abrir el informe KAIRON-0428 y bajar a la tabla de pruebas. | **D:** Y esto es lo que recibe Marta: cada prueba con su hora UTC y su SHA-256. Es justo lo que generará nuestra herramienta forense. |
-| 5 | Volver al Canva. | **D:** Todo lo que habéis visto son datos simulados. Ahora, cómo lo vamos a hacer de verdad. |
+| 5 | Volver a la pestaña de la presentación. | **D:** Todo lo que habéis visto son datos simulados. Ahora, cómo lo vamos a hacer de verdad. |
 
 **Atajos de la web:** `A` simula el ataque · `P` modo presentación · `E` página del equipo · `↓`/`↑` cambian de sección · `Inicio`/`Fin` · `?` ayuda.
 
-**Si algo falla** (no carga, va lento o se cuelga): no se arregla en directo. **D:** «Os lo enseño con capturas». Ir a las diapositivas de respaldo 13–16 y contar lo mismo con ellas; tienen sus notas. Después, volver a la 8.
+**Si algo falla** (no carga, va lento o se cuelga): no se arregla en directo. **D:** «Os lo enseño con capturas». Ir a las diapositivas de respaldo 13–16 (`Fin`) y contar lo mismo con ellas; tienen sus notas. Después, volver a la 8 (`8` `Intro`).
 
 ## 8 · El laboratorio · L · 1:30 (acaba en 11:00)
 
@@ -109,7 +114,7 @@ En mi PC va Wazuh, que es el SOC que vigila. En el de Dani van el firewall pfSen
 
 Tenemos hitos semanales. El más importante es el 29 de enero: ese día hacemos el corte de alcance y lo que no funcione se quita. Preferimos un proyecto pequeño y terminado a uno grande a medias.
 
-> ⚠️ Estado a 17-12-2026. Si avanzáis antes de presentar, actualizad esta diapositiva y este párrafo con lo que esté hecho ese día.
+> ⚠️ Estado a 17-12-2026. Si avanzáis antes de presentar, actualizad esta diapositiva (en `presentacion.html` y en Canva) y este párrafo con lo que esté hecho ese día.
 
 ## 11 · Riesgos · L · 0:45 (acaba en 14:45)
 
