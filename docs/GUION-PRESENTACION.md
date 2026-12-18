@@ -27,12 +27,13 @@ Después hay preguntas de los compañeros con una guía que reparte la profe al 
 - [ ] Probar una vez `A` (simular ataque) y recargar la página para que la demo empiece limpia.
 - [ ] Abrir en otra pestaña `informe.html` por si hay que saltar directamente al informe.
 - [ ] Abrir `presentacion.html` (logo → «Modo presentación»), pulsar `F` para pantalla completa y dejarla en la diapositiva 1. Las 4 de respaldo (13–16) van al final, con `Fin`.
+- [ ] **Notas sin que se vean en el proyector:** `Win+P` → «Extender». En la presentación pulsar `V` («Notas aparte»): se abre otra ventana solo con las notas y el cronómetro. Arrastrarla a la pantalla del portátil y dejar la presentación en el proyector con `F`. Las dos ventanas pasan juntas, se pase desde la que se pase. **No pulsar `N` en la del proyector.**
 - [ ] Probar el mando: `Av Pág`/`Re Pág` pasan las diapositivas. `N` abre las notas con este guion y el cronómetro (arranca solo al pasar de la portada).
 - [ ] Tener abierto el PDF de Canva por si el ordenador no puede con la animación.
 - [ ] Tener a mano el plan B: el vídeo de 3 minutos (cuando exista) y las diapositivas de respaldo.
 - [ ] Decidir quién pasa las diapositivas: propuesta, **quien no habla**.
 
-**Teclas del modo presentación:** `→`/espacio/`Av Pág` siguiente · `←`/`Re Pág` anterior · `Inicio` primera · `Fin` respaldo · número + `Intro` (por ejemplo `8` `Intro`) · `N` notas y cronómetro · `T` cronómetro a cero · `F` pantalla completa · `B` pantalla en negro · `?` ayuda · `Esc` cierra.
+**Teclas del modo presentación:** `→`/espacio/`Av Pág` siguiente · `←`/`Re Pág` anterior · `Inicio` primera · `Fin` respaldo · número + `Intro` (por ejemplo `8` `Intro`) · `N` notas y cronómetro (se ven en el proyector) · `V` notas en otra ventana · `T` cronómetro a cero · `F` pantalla completa · `B` pantalla en negro · `?` ayuda · `Esc` cierra.
 
 **Reloj:** cada bloque lleva la hora a la que debería acabar. Las notas (`N`) dicen si vais tarde. Si al terminar la diapositiva 7 (demo) pasamos de 11:30, recortamos la 11. Si vamos por debajo de 10:00, alargamos el laboratorio y el estado.
 
