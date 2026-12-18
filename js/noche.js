@@ -542,7 +542,10 @@
     }
 
     // El titular se pone tras las crestas al empezar a bajar
-    if (titularCielo && y < vh * 1.4 && !q) titularCielo.style.transform = `translate3d(0,${(y * (window.innerWidth < 860 ? 0 : 2.3)).toFixed(1)}px,0)`;
+    if (titularCielo && y < vh * 1.4 && !q) {
+      titularCielo.style.transform = `translate3d(0,${(y * (window.innerWidth < 860 ? 0 : 2.3)).toFixed(1)}px,0)`;
+      titularCielo.style.opacity = window.innerWidth < 860 ? "" : (1 - tramo(y, 0, vh * 0.06)).toFixed(3); // se apaga antes de cruzarse con el texto de abajo
+    }
 
     interfaz(y, horaInstante >= 0 ? horaInstante : S.hora);
   }
