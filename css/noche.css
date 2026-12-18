@@ -345,7 +345,7 @@ main { position: relative; }
   position: relative;
   z-index: 1;
   display: block;
-  font-size: var(--t-titular);
+  font-size: min(var(--t-titular), 17.5vh); /* en pantallas apaisadas manda el alto: así las crestas no tapan el titular */
   line-height: 0.95;
   letter-spacing: -0.012em;
   color: var(--marfil);
