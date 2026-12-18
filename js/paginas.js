@@ -85,7 +85,8 @@
     if (!cab) return;
     const retraso = llegoConTransicion ? 0.55 : 0.5;
     const intro = $(".pagina__intro, .hero__sub", cab);
-    if (intro) gsap.from(intro, { opacity: 0, filter: "blur(10px)", y: 14, duration: 1.2, ease: "power3.out", delay: retraso, clearProps: "filter,transform" });
+    // fromTo y no from: en la 404, js/main.js ya ha dejado .hero__sub a opacidad 0 y un from() se quedaría en 0
+    if (intro) gsap.fromTo(intro, { opacity: 0, filter: "blur(10px)", y: 14 }, { opacity: 1, filter: "blur(0px)", y: 0, duration: 1.2, ease: "power3.out", delay: retraso, clearProps: "filter,transform" });
 
     const datos = $$(".pi-datos li", cab);
     if (datos.length) {

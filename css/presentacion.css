@@ -1,0 +1,455 @@
+/* KAIRON · modo presentación (presentacion.html)
+   Una diapositiva cada vez, a pantalla completa, sobre el territorio de la portada. El cielo y las líneas cambian
+   con la hora de cada diapositiva (js/presentacion.js). Sin JavaScript, las diapositivas se leen una tras otra.
+   Medidas en vh/vw con topes para que quepan igual en un proyector de 1024×768 que en una pantalla 16:9. */
+
+/* Las páginas interiores piden transición de vista al navegar (css/legado.css); esta también, o el navegador
+   aborta la transición y deja un error en la consola al entrar desde ellas */
+@view-transition { navigation: auto; }
+
+/* ---------- 1. Lienzo ---------- */
+html.pres-js, html.pres-js body { height: 100%; overflow: hidden; }
+.pres { --tinta-pres: var(--marfil); --oro-pres: var(--oro); --linea-pres: rgba(212, 175, 122, 0.32); --panel: rgba(11, 15, 20, 0.62); color: var(--tinta-pres); background: var(--noche); }
+.pres--dia { --tinta-pres: var(--tinta); --oro-pres: var(--oro-tinta); --linea-pres: rgba(107, 79, 40, 0.36); --panel: rgba(248, 245, 238, 0.8); }
+
+.pres__cielo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, var(--cielo-alto) 0%, var(--cielo-medio) 38%, var(--cielo-bajo) 66%, var(--noche) 100%);
+}
+.pres--dia .pres__cielo { background: var(--marfil); }
+.pres__escena { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.pres__escena canvas { display: block; width: 100%; height: 100%; }
+
+/* La hora de la diapositiva, grande, saliendo tras las crestas (como en las páginas interiores) */
+.pres__hora {
+  position: fixed;
+  right: clamp(14px, 2.4vw, 46px);
+  top: clamp(70px, 11vh, 130px);
+  z-index: 2;
+  margin: 0;
+  display: grid;
+  justify-items: end;
+  pointer-events: none;
+  color: var(--oro-pres);
+  transition: color 1.2s;
+}
+.pres__hora-num {
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  font-size: clamp(3.4rem, 10vw, 11rem);
+  line-height: 0.85;
+  opacity: 0.2;
+  font-variant-numeric: tabular-nums;
+}
+.pres__hora-dato { margin-top: 0.5em; font-family: var(--f-dato); font-size: clamp(0.62rem, 0.9vw, 0.8rem); letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.75; }
+
+/* Alba (cielo claro arriba, tierra aún oscura): lo que cae sobre el cielo va en tinta; lo de abajo sigue en marfil
+   con un halo de noche, como en las páginas interiores (.pagina--alba) */
+/* La barra y la hora van en tinta solo cuando lo alto del cielo ya es claro (al principio del alba sigue malva) */
+.pres--cielo-claro .pres__barra, .pres--cielo-claro .pres__hora { color: var(--tinta); }
+.pres--cielo-claro .pres__logo .pres__logo-noche { opacity: 0; }
+.pres--cielo-claro .pres__logo .pres__logo-dia { opacity: 1; }
+.pres--alba:not(.pres--cielo-claro) .pres__cuenta-n { color: var(--oro-vivo); }
+.pres--cielo-claro .pres__cuenta-n { color: var(--tinta); }
+/* dentro de los paneles oscuros el dorado vuelve a ser el claro */
+.pres--alba .topologia { --oro-pres: var(--oro); }
+.pres--alba { --oro-pres: var(--oro-tinta); }
+.pres--alba .diapo__antetitulo { color: var(--tinta); }
+.pres--alba .diapo__titulo, .pres--alba .diapo__titular { color: var(--tinta); text-shadow: none; }
+.pres--alba .diapo__titulo em, .pres--alba .diapo__titular em { color: var(--oro-tinta); }
+/* al principio del alba el cielo aún es malva: ahí el dorado oscuro no llega a 3:1, así que todo el título va en tinta */
+.pres--alba:not(.pres--cielo-claro) .diapo__titulo em, .pres--alba:not(.pres--cielo-claro) .diapo__antetitulo { color: var(--tinta); }
+/* lo que cae sobre las sierras (claras al amanecer) va sobre un velo de noche, para que se lea siempre */
+.pres--alba .diapo__texto, .pres--alba .cifras, .pres--alba .modulos, .pres--alba .diapo__pie {
+  width: fit-content;
+  padding: 10px 16px;
+  background: rgba(11, 15, 20, 0.72);
+  backdrop-filter: blur(6px);
+  color: var(--marfil);
+  text-shadow: none;
+}
+.pres--alba .modulos li { border-bottom-color: rgba(212, 175, 122, 0.32); }
+
+/* ---------- 2. Barra de arriba ---------- */
+.pres__barra {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 24px);
+  padding: clamp(10px, 1.6vh, 18px) var(--margen);
+  font-family: var(--f-dato);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta-pres);
+  transition: opacity 0.5s, color 1s;
+}
+/* El logo tal cual lo da el manual: de noche el de relieve; de día la versión oficial en oro oscuro */
+.pres__logo { position: relative; display: block; flex: none; }
+.pres__logo img { display: block; height: clamp(26px, 3.4vh, 38px); width: auto; transition: opacity 0.8s; }
+.pres__logo .pres__logo-dia { position: absolute; left: 0; top: 50%; height: 108%; transform: translateY(-50%); opacity: 0; }
+.pres--dia .pres__logo .pres__logo-noche { opacity: 0; }
+.pres--dia .pres__logo .pres__logo-dia { opacity: 1; }
+.pres__titulo-doc { margin: 0; opacity: 0.8; }
+.pres__titulo-doc span { opacity: 0.6; }
+.pres__cuenta { margin: 0 0 0 auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pres__cuenta-n { color: var(--oro-pres); font-size: 1.1em; }
+.pres__controles { display: flex; gap: 6px; flex-wrap: nowrap; white-space: nowrap; }
+@media (max-width: 1240px) { .pres__titulo-doc { display: none; } .pres__controles kbd { display: none; } }
+
+.pres__boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid var(--linea-pres);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.3s, background-color 0.3s;
+}
+.pres__boton:hover, .pres__boton:focus-visible, .pres__boton[aria-pressed="true"], .pres__boton[aria-expanded="true"] { border-color: var(--oro-pres); background: rgba(212, 175, 122, 0.12); }
+.pres kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 1px 5px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-family: var(--f-dato);
+  font-size: 0.82em;
+  line-height: 1.3;
+  text-align: center;
+  opacity: 0.8;
+}
+/* En la presentación, la barra se aparta: reaparece al mover el ratón o con el teclado */
+.pres-js .pres--quieta .pres__controles, .pres-js .pres--quieta .pres__titulo-doc { opacity: 0; transition: opacity 0.8s; }
+.pres-js .pres--quieta .pres__controles:focus-within { opacity: 1; }
+
+/* ---------- 3. Las diapositivas ---------- */
+.pres__diapos { position: relative; z-index: 3; }
+.pres__diapos:focus { outline: none; }
+.diapo { position: relative; min-height: 100vh; display: grid; align-content: center; padding: clamp(80px, 12vh, 130px) var(--margen) clamp(70px, 10vh, 110px); }
+.pres-js .diapo { position: fixed; inset: 0; visibility: hidden; opacity: 0; overflow: hidden; }
+.pres-js .diapo--activa { visibility: visible; opacity: 1; z-index: 1; }
+.pres-js .diapo--sale { visibility: visible; z-index: 0; pointer-events: none; }
+
+.diapo__dentro { position: relative; width: min(100%, 1320px); }
+.diapo__dentro--dos { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(24px, 4vw, 70px); align-items: center; }
+
+.diapo__antetitulo {
+  margin: 0 0 clamp(10px, 1.8vh, 18px);
+  font-family: var(--f-dato);
+  font-size: clamp(0.68rem, 0.95vw, 0.86rem);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--oro-pres);
+}
+.diapo__titular, .diapo__titulo {
+  margin: 0 0 clamp(12px, 2.4vh, 26px);
+  font-family: var(--f-titulo);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: 0.01em;
+  text-shadow: 0 0 30px var(--noche), 0 0 10px var(--noche);
+}
+.pres--dia .diapo__titular, .pres--dia .diapo__titulo { text-shadow: none; }
+.diapo__titular { font-size: clamp(2.6rem, 7vw, 7.4rem); max-width: 12ch; }
+.diapo__titulo { font-size: clamp(2rem, 4.6vw, 4.8rem); max-width: 18ch; }
+.diapo__titular em, .diapo__titulo em { font-style: normal; color: var(--oro-pres); }
+.diapo__texto { margin: 0 0 clamp(14px, 3vh, 30px); max-width: 46ch; font-size: clamp(1.1rem, 1.7vw, 1.6rem); line-height: 1.35; text-shadow: 0 0 18px var(--noche), 0 0 6px var(--noche); }
+.pres--dia .diapo__texto { text-shadow: none; }
+.diapo__pie { margin: clamp(14px, 2.6vh, 28px) 0 0; max-width: 80ch; font-size: clamp(0.95rem, 1.25vw, 1.2rem); opacity: 0.92; }
+.diapo__pie span { display: block; margin-top: 4px; font-family: var(--f-dato); font-size: 0.72em; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+.diapo__pie a { color: var(--oro-pres); }
+.etiqueta { margin: auto 0 0; padding-top: 12px; font-family: var(--f-dato); font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--oro-pres); }
+
+/* Paneles: el texto siempre sobre un velo que lo separa del paisaje */
+.ficha, .oficios3 li, .planes li, .topologia, .parte, .estado__col, .demo a, .dos__una, .captura, .riesgos, .corte, .hitos {
+  background: var(--panel);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--linea-pres);
+}
+
+/* 1 · Portada */
+.diapo--portada .diapo__dentro { padding-right: min(30vw, 420px); }
+.portada__nombres { margin: clamp(18px, 3vh, 34px) 0 6px; font-family: var(--f-titulo); font-size: clamp(1rem, 1.6vw, 1.5rem); letter-spacing: 0.06em; }
+.portada__nombres span { color: var(--oro-pres); }
+.portada__curso { margin: 0; font-family: var(--f-dato); font-size: clamp(0.66rem, 0.9vw, 0.82rem); letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.75; }
+.portada__emblema {
+  position: absolute;
+  right: var(--margen);
+  top: 50%;
+  width: min(28vw, 400px);
+  height: auto;
+  transform: translateY(-50%);
+  filter: drop-shadow(0 0 40px rgba(212, 175, 122, 0.35));
+}
+
+/* 2 · Kairos */
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 2vw, 28px); max-width: 1100px; }
+.dos__una { padding: clamp(16px, 2.6vh, 28px) clamp(18px, 2vw, 30px); font-size: clamp(1.05rem, 1.45vw, 1.4rem); line-height: 1.4; }
+.dos__una p { margin: 0; }
+.dos__palabra { margin-bottom: 10px !important; font-family: var(--f-titulo); font-size: clamp(1.6rem, 2.6vw, 2.6rem); }
+.dos__palabra span { font-family: var(--f-texto); font-style: italic; font-size: 0.6em; opacity: 0.6; margin-left: 0.3em; }
+.dos__una--oro { border-color: var(--oro-pres); box-shadow: 0 0 40px rgba(212, 175, 122, 0.18); }
+.dos__una--oro .dos__palabra { color: var(--oro-pres); }
+.regla { margin: clamp(22px, 4vh, 44px) 0 0; max-width: 1100px; }
+.regla__marcas { display: flex; align-items: flex-end; justify-content: space-between; height: 46px; }
+.regla__marcas i { display: block; width: 1px; height: 40%; background: currentColor; opacity: 0.45; transform-origin: bottom; }
+.regla__marcas i:nth-child(5n+1) { height: 60%; opacity: 0.7; }
+.regla__marcas i.regla__kairos { width: 3px; height: 100%; opacity: 1; background: var(--oro-vivo); box-shadow: 0 0 14px var(--oro), 0 0 30px var(--oro); }
+.regla figcaption { margin-top: 12px; font-style: italic; font-size: clamp(1rem, 1.3vw, 1.25rem); opacity: 0.85; }
+
+/* 3 · Necesidad */
+.amenazas { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 46ch; }
+.amenazas li { padding: 10px 0 10px 18px; border-left: 2px solid var(--rojo); font-size: clamp(1rem, 1.3vw, 1.25rem); }
+.amenazas b { display: block; font-family: var(--f-titulo); font-weight: 500; font-size: 1.15em; letter-spacing: 0.04em; }
+.ficha { padding: clamp(20px, 3.4vh, 36px) clamp(20px, 2.4vw, 36px); font-size: clamp(1rem, 1.3vw, 1.25rem); line-height: 1.4; }
+.ficha p { margin: 0 0 12px; }
+.ficha__tipo { font-family: var(--f-dato); font-size: 0.66rem !important; letter-spacing: 0.24em; text-transform: uppercase; color: var(--oro-pres); }
+.ficha__nombre { font-family: var(--f-titulo); font-size: clamp(1.6rem, 2.6vw, 2.5rem) !important; line-height: 1.1; }
+.ficha dl { margin: 16px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 10px 16px; }
+.ficha dt { font-family: var(--f-dato); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oro-pres); padding-top: 0.35em; }
+.ficha dd { margin: 0; }
+
+/* 4 · Tres oficios */
+.oficios3 { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.6vw, 24px); }
+.oficios3 li { position: relative; display: flex; flex-direction: column; padding: clamp(18px, 3vh, 32px) clamp(18px, 1.8vw, 28px); overflow: hidden; }
+.oficios3 li::before { content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: linear-gradient(90deg, var(--oro), transparent); transform-origin: left; }
+.oficios3__n { font-family: var(--f-titulo); font-size: clamp(2.4rem, 4vw, 4rem); line-height: 1; color: var(--oro-pres); opacity: 0.4; }
+.oficios3 h3 { margin: 6px 0 10px; font-family: var(--f-titulo); font-weight: 500; font-size: clamp(1.5rem, 2.3vw, 2.3rem); }
+.oficios3 p { margin: 0; font-size: clamp(0.98rem, 1.2vw, 1.18rem); line-height: 1.4; }
+
+/* 5 · Precios */
+.planes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.3vw, 20px); }
+.planes li { position: relative; padding: clamp(16px, 2.8vh, 28px) clamp(14px, 1.4vw, 22px); font-size: clamp(0.95rem, 1.15vw, 1.12rem); }
+.planes h3 { margin: 0 0 8px; font-family: var(--f-titulo); font-weight: 500; font-size: clamp(1.3rem, 1.9vw, 1.9rem); }
+.planes p { margin: 0 0 6px; }
+.planes__precio { font-family: var(--f-titulo); font-size: clamp(1.1rem, 1.5vw, 1.5rem); }
+.planes__precio b { font-weight: 500; font-size: clamp(2rem, 3.3vw, 3.4rem); color: var(--oro-pres); font-variant-numeric: tabular-nums; }
+.planes__precio span, .planes__precio small { display: block; font-family: var(--f-dato); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.7; }
+.planes__precio small { display: inline; }
+.planes__dato { margin-top: 12px !important; font-family: var(--f-dato); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.75; }
+.planes__elegido { border-color: var(--oro-pres) !important; box-shadow: 0 0 50px rgba(212, 175, 122, 0.22); transform: translateY(-10px); }
+.planes__sello { position: absolute; top: -12px; left: 14px; padding: 3px 9px; background: var(--oro); color: var(--noche); font-family: var(--f-dato); font-size: 0.6rem !important; letter-spacing: 0.18em; text-transform: uppercase; }
+
+/* 6 · El instante */
+.instante__fondo {
+  position: absolute;
+  right: -2vw;
+  bottom: -4vh;
+  margin: 0;
+  font-family: var(--f-titulo);
+  font-size: clamp(8rem, 30vw, 34rem);
+  line-height: 0.8;
+  color: var(--rojo);
+  opacity: 0.06;
+  pointer-events: none;
+}
+.diapo--instante .diapo__dentro { max-width: 760px; }
+.cronologia { list-style: none; margin: 0; padding: 0 0 0 22px; border-left: 1px solid var(--linea-pres); display: grid; gap: clamp(8px, 1.6vh, 16px); }
+.cronologia li { position: relative; display: grid; grid-template-columns: 7.2em 1fr; column-gap: 16px; font-size: clamp(1rem, 1.3vw, 1.25rem); text-shadow: 0 0 14px var(--noche), 0 0 4px var(--noche); }
+.cronologia li::before { content: ""; position: absolute; left: -27px; top: 0.45em; width: 9px; height: 9px; border-radius: 50%; background: var(--noche); border: 1px solid var(--oro); }
+.cronologia li.cronologia--hecho::before { background: var(--oro); box-shadow: 0 0 12px var(--oro); }
+.cronologia li[data-paso="0"].cronologia--hecho::before { background: var(--rojo); border-color: var(--rojo); box-shadow: 0 0 14px var(--rojo); }
+.cronologia__t { grid-row: span 2; font-family: var(--f-dato); font-size: 0.85em; color: var(--oro-pres); padding-top: 0.2em; }
+.cronologia b { font-family: var(--f-titulo); font-weight: 500; font-size: 1.2em; }
+.cronologia span:last-child { opacity: 0.85; }
+.intentos { display: inline-flex; gap: 4px; margin-left: 8px; vertical-align: middle; font-style: normal; }
+.intentos i { width: 10px; height: 10px; border: 1px solid var(--rojo); border-radius: 50%; }
+.intentos i.lleno { background: var(--rojo); box-shadow: 0 0 8px var(--rojo); }
+.pres-js .cronologia li { opacity: 0.22; transition: opacity 0.6s; }
+.pres-js .cronologia li.cronologia--hecho { opacity: 1; }
+.pres__repetir { margin-top: clamp(14px, 2.6vh, 26px); padding: 8px 14px; border: 1px solid var(--linea-pres); background: transparent; color: inherit; font-family: var(--f-dato); font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+.pres__repetir:hover, .pres__repetir:focus-visible { border-color: var(--oro); }
+.sin-js .pres__repetir { display: none; }
+
+/* 7 · Demo */
+.demo { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.4vw, 20px); }
+.demo a { position: relative; display: grid; gap: 6px; height: 100%; padding: clamp(18px, 3vh, 30px) clamp(16px, 1.6vw, 24px); color: inherit; text-decoration: none; font-size: clamp(0.95rem, 1.2vw, 1.15rem); transition: border-color 0.3s, transform 0.5s var(--salida), box-shadow 0.4s; }
+.demo a:hover, .demo a:focus-visible { border-color: var(--oro); transform: translateY(-6px); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(212, 175, 122, 0.18); }
+.demo a::after { content: "↗"; position: absolute; right: 14px; top: 12px; color: var(--oro); opacity: 0.7; }
+.demo__n { font-family: var(--f-titulo); font-size: clamp(2rem, 3.2vw, 3.2rem); line-height: 1; color: var(--oro); opacity: 0.5; }
+.demo b { font-family: var(--f-titulo); font-weight: 500; font-size: 1.3em; }
+
+/* 8 · Laboratorio */
+.cifras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 10px clamp(20px, 3vw, 46px); font-size: clamp(0.95rem, 1.2vw, 1.15rem); text-shadow: 0 0 14px var(--noche), 0 0 4px var(--noche); }
+.cifras b { display: block; font-family: var(--f-titulo); font-weight: 500; font-size: clamp(2.4rem, 4vw, 4rem); line-height: 1; color: var(--oro-vivo); font-variant-numeric: tabular-nums; }
+.topologia { margin: 0; display: grid; grid-template-columns: 1fr auto 1.25fr; align-items: center; gap: 0; padding: clamp(16px, 2.6vh, 26px); }
+.topologia__pc { display: grid; gap: 8px; padding: 14px; border: 1px dashed var(--linea-pres); }
+.topologia__nombre { margin: 0 0 4px; font-family: var(--f-dato); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oro-pres); }
+.topologia__vm { margin: 0; padding: 8px 10px; border: 1px solid var(--linea-pres); font-family: var(--f-titulo); font-size: clamp(0.95rem, 1.2vw, 1.15rem); }
+.topologia__vm span { display: block; font-family: var(--f-texto); font-style: italic; font-size: 0.82em; opacity: 0.75; }
+.topologia__vm--oro { border-color: var(--oro); }
+.topologia__vm--rojo { border-color: var(--rojo); }
+.topologia__cable { position: relative; width: clamp(40px, 5vw, 80px); height: 2px; background: var(--linea-pres); }
+.topologia__cable i { position: absolute; left: 0; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--oro-vivo); box-shadow: 0 0 10px var(--oro); }
+.topologia figcaption { grid-column: 1 / -1; margin-top: 14px; font-family: var(--f-dato); font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.75; }
+
+/* 9 · Forense */
+.modulos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; max-width: 34em; font-family: var(--f-titulo); font-size: clamp(1rem, 1.35vw, 1.3rem); text-shadow: 0 0 14px var(--noche), 0 0 4px var(--noche); }
+.modulos li { padding: 8px 0; border-bottom: 1px solid var(--linea-pres); }
+.modulos span { font-family: var(--f-dato); font-size: 0.7em; color: var(--oro-vivo); margin-right: 6px; }
+.parte { position: relative; margin: 0; padding: clamp(18px, 3vh, 30px); background: rgba(248, 245, 238, 0.94); color: var(--tinta); border-color: var(--oro-oscuro); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+.parte figcaption { margin-bottom: 12px; font-family: var(--f-dato); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--oro-tinta); }
+.parte table { width: 100%; border-collapse: collapse; font-size: clamp(0.92rem, 1.15vw, 1.1rem); }
+.parte th { text-align: left; font-family: var(--f-dato); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oro-tinta); padding: 6px 8px 8px 0; border-bottom: 1px solid rgba(18, 22, 29, 0.3); }
+.parte td { padding: 8px 8px 8px 0; border-bottom: 1px solid rgba(18, 22, 29, 0.12); font-variant-numeric: tabular-nums; }
+.parte code { font-family: var(--f-dato); font-size: 0.9em; }
+.parte__firma { margin: 14px 0 0; font-style: italic; }
+.parte__sello { position: absolute; right: 18px; bottom: 14px; margin: 0; padding: 4px 10px; border: 2px solid #a13b2f; color: #a13b2f; font-family: var(--f-dato); font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; transform: rotate(-8deg); opacity: 0.85; }
+
+/* 10 · Estado */
+.estado { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: clamp(10px, 1.4vw, 20px); }
+.estado__col { padding: clamp(14px, 2.2vh, 22px) clamp(14px, 1.5vw, 22px); font-size: clamp(0.92rem, 1.1vw, 1.08rem); }
+.estado__col h3 { margin: 0 0 8px; font-family: var(--f-dato); font-weight: 400; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--oro-pres); }
+.estado__col ul { margin: 0; padding-left: 1.1em; }
+.estado__col li { margin: 3px 0; }
+.estado__col--hecho li::marker { content: "✓  "; color: #3d7a4a; }
+.estado__col--empezado li::marker { content: "◐  "; color: var(--oro-tinta); }
+.estado__barra { margin: 12px 0 0; height: 6px; background: rgba(18, 22, 29, 0.12); }
+.estado__barra i { display: block; width: 20%; height: 100%; background: var(--oro-oscuro); transform-origin: left; }
+.hitos { list-style: none; margin: clamp(12px, 2.2vh, 22px) 0 0; padding: 12px 14px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; font-size: clamp(0.88rem, 1vw, 1rem); line-height: 1.25; }
+.hitos li { position: relative; padding-top: 14px; border-top: 2px solid var(--linea-pres); }
+.hitos time { display: block; font-family: var(--f-dato); font-size: 0.85em; color: var(--oro-pres); }
+.hitos__corte { border-top-color: #a13b2f !important; }
+.hitos__corte time { color: #a13b2f; }
+.corte { margin: 12px 0 0; padding: 10px 14px; border-color: #a13b2f; font-size: clamp(0.95rem, 1.15vw, 1.12rem); display: inline-block; }
+.corte b { margin-right: 10px; font-family: var(--f-dato); font-weight: 400; font-size: 0.72em; letter-spacing: 0.18em; text-transform: uppercase; color: #a13b2f; }
+
+/* 11 · Riesgos */
+.riesgos { width: 100%; max-width: 1200px; border-collapse: collapse; font-size: clamp(0.95rem, 1.2vw, 1.18rem); }
+.riesgos thead th { text-align: left; padding: 12px 16px; font-family: var(--f-dato); font-weight: 400; font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--oro-pres); border-bottom: 1px solid var(--linea-pres); }
+.riesgos tbody th { text-align: left; font-family: var(--f-titulo); font-weight: 500; }
+.riesgos tbody th, .riesgos td { padding: clamp(8px, 1.5vh, 14px) 16px; border-bottom: 1px solid var(--linea-pres); vertical-align: top; }
+.nivel { display: inline-block; padding: 1px 8px; border: 1px solid currentColor; font-family: var(--f-dato); font-size: 0.72em; letter-spacing: 0.08em; text-transform: uppercase; }
+.nivel--alta, .nivel--alto { color: #a13b2f; }
+
+/* 12 · Cierre */
+.diapo--cierre { text-align: center; justify-items: center; }
+.diapo--cierre .diapo__dentro { display: grid; justify-items: center; }
+.cierre__emblema { width: min(20vh, 200px); height: auto; margin-bottom: clamp(10px, 2vh, 24px); filter: drop-shadow(0 0 40px rgba(212, 175, 122, 0.4)); }
+.diapo--cierre .diapo__titular { max-width: none; }
+.cierre__lema { margin: 0 0 clamp(18px, 3.4vh, 34px); font-style: italic; font-size: clamp(1.2rem, 2vw, 1.9rem); color: var(--oro-vivo); text-shadow: 0 0 18px var(--noche); }
+.cierre__equipo { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px clamp(24px, 4vw, 70px); font-size: clamp(0.95rem, 1.2vw, 1.15rem); }
+.cierre__equipo b { display: block; font-family: var(--f-titulo); font-weight: 500; font-size: 1.2em; }
+
+/* 13–16 · Respaldo */
+.captura { margin: 0; padding: 8px; max-width: min(100%, 140vh); }
+.captura { max-width: min(100%, 115vh); }
+.captura img { display: block; width: 100%; height: auto; max-height: 52vh; object-fit: cover; object-position: top; }
+
+/* ---------- 4. Pie: la regla de los 17 minutos ---------- */
+.pres__pie { position: fixed; left: var(--margen); right: var(--margen); bottom: clamp(10px, 2vh, 20px); z-index: 10; pointer-events: none; }
+.sin-js .pres__pie { display: none; }
+.pres__regla { position: relative; height: 22px; color: var(--tinta-pres); transition: color 1s; }
+.pres__regla-marcas { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: flex-end; }
+.pres__regla-marcas i { width: 1px; height: 30%; background: currentColor; opacity: 0.3; }
+.pres__regla-marcas i:nth-child(5n+1) { height: 55%; opacity: 0.5; }
+.pres__regla-plan { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--oro-pres); box-shadow: 0 0 10px var(--oro); transition: width 1.2s var(--salida); }
+.pres__regla-real { position: absolute; bottom: 0; width: 2px; height: 100%; left: 0; background: var(--cian); opacity: 0; box-shadow: 0 0 8px var(--cian); }
+.pres--crono .pres__regla-real { opacity: 0.9; }
+
+/* ---------- 5. Notas del orador ---------- */
+.pres__notas {
+  position: fixed;
+  right: clamp(10px, 1.6vw, 24px);
+  bottom: clamp(42px, 6vh, 60px);
+  z-index: 30;
+  width: min(560px, calc(100vw - 20px));
+  max-height: min(70vh, 640px);
+  overflow-y: auto;
+  padding: 18px 20px;
+  background: rgba(11, 15, 20, 0.95);
+  color: var(--marfil);
+  border: 1px solid var(--oro);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+.notas__cabeza { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-family: var(--f-dato); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.notas__cabeza p { margin: 0; }
+.notas__quien { color: var(--oro); }
+.notas__reloj { margin: 10px 0; font-family: var(--f-dato); }
+.notas__crono { font-size: 1.6rem; color: var(--oro-vivo); font-variant-numeric: tabular-nums; }
+.notas__estado { margin-left: 10px; font-size: 0.8rem; letter-spacing: 0.08em; }
+.notas__estado.tarde { color: var(--rojo); }
+.notas__estado.bien { color: #7fc28e; }
+.notas__texto p { margin: 0 0 10px; }
+.notas__texto .notas__accion { font-style: italic; color: var(--oro-vivo); }
+.notas__siguiente { margin: 12px 0 0; padding-top: 10px; border-top: 1px solid rgba(212, 175, 122, 0.3); font-family: var(--f-dato); font-size: 0.72rem; letter-spacing: 0.1em; opacity: 0.8; }
+.notas__pie { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 0; font-family: var(--f-dato); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ---------- 6. Ayuda y pantalla en negro ---------- */
+.pres__ayuda {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: 40;
+  width: min(560px, calc(100vw - 24px));
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  padding: 24px 28px;
+  background: rgba(11, 15, 20, 0.97);
+  color: var(--marfil);
+  border: 1px solid var(--oro);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
+}
+.pres__ayuda h2 { margin: 0 0 14px; font-family: var(--f-titulo); font-weight: 500; font-size: 1.6rem; color: var(--oro); }
+.pres__ayuda dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0 0 14px; }
+.pres__ayuda dt { white-space: nowrap; }
+.pres__ayuda dd { margin: 0; }
+.pres__ayuda .pres__boton { font-family: var(--f-dato); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.pres__negro { position: fixed; inset: 0; z-index: 50; background: #000; cursor: none; }
+
+/* ---------- 7. Sin JavaScript: un documento que se lee de arriba abajo ---------- */
+.sin-js .pres__barra { position: absolute; }
+.sin-js .pres__controles button { display: none; }
+.sin-js .pres__cuenta { display: none; }
+.sin-js .pres__hora { display: none; }
+.sin-js .diapo + .diapo { border-top: 1px solid var(--linea-pres); }
+
+/* ---------- 8. Pantallas pequeñas (por si se ensaya en el móvil) ---------- */
+@media (max-width: 900px) {
+  .pres__titulo-doc, .pres__controles .pres__boton:not([data-accion]) { display: none; }
+  .pres__controles .pres__boton[data-accion="pantalla"], .pres__controles .pres__boton[data-accion="ayuda"] { display: none; }
+  .pres-js .diapo { overflow-y: auto; align-content: start; }
+  .diapo__dentro--dos, .dos, .oficios3, .planes, .demo, .estado { grid-template-columns: 1fr; }
+  .hitos { grid-template-columns: repeat(2, 1fr); }
+  .diapo--portada .diapo__dentro { padding-right: 0; }
+  .portada__emblema { position: static; transform: none; width: 40vw; margin-top: 20px; }
+  .topologia { grid-template-columns: 1fr; justify-items: stretch; }
+  .topologia__cable { width: 2px; height: 30px; justify-self: center; }
+  .planes__elegido { transform: none; }
+  .riesgos thead { display: none; }
+  .riesgos tr { display: grid; }
+  .pres__hora { top: auto; bottom: 40px; }
+}
+/* Proyectores bajitos (1024×768, 1280×720): todo un poco más apretado */
+@media (max-height: 760px) and (min-width: 901px) {
+  .diapo { padding-top: 70px; padding-bottom: 50px; }
+  .diapo__titulo { font-size: clamp(1.8rem, 3.8vw, 3.6rem); }
+  .hitos { font-size: 0.86rem; }
+}
+
+/* ---------- 9. Menos movimiento ---------- */
+.menos-movimiento .pres__regla-plan, .menos-movimiento .demo a { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .pres__regla-plan, .demo a { transition: none; }
+}
+@media print {
+  .pres__escena, .pres__barra, .pres__pie, .pres__notas, .pres__hora { display: none !important; }
+  .pres-js .diapo { position: relative; visibility: visible; opacity: 1; page-break-after: always; }
+}
