@@ -43,15 +43,27 @@ html.pres-js, html.pres-js body { height: 100%; overflow: hidden; }
 
 /* Alba (cielo claro arriba, tierra aún oscura): lo que cae sobre el cielo va en tinta; lo de abajo sigue en marfil
    con un halo de noche, como en las páginas interiores (.pagina--alba) */
-.pres--alba .pres__barra, .pres--alba .pres__hora { color: var(--tinta); }
-.pres--alba .pres__logo .pres__logo-noche { opacity: 0; }
-.pres--alba .pres__logo .pres__logo-dia { opacity: 1; }
-.pres--alba .diapo__antetitulo { color: var(--oro-tinta); }
+/* La barra y la hora van en tinta solo cuando lo alto del cielo ya es claro (al principio del alba sigue malva) */
+.pres--cielo-claro .pres__barra, .pres--cielo-claro .pres__hora { color: var(--tinta); }
+.pres--cielo-claro .pres__logo .pres__logo-noche { opacity: 0; }
+.pres--cielo-claro .pres__logo .pres__logo-dia { opacity: 1; }
+.pres--alba:not(.pres--cielo-claro) .pres__cuenta-n { color: var(--oro); }
+/* dentro de los paneles oscuros el dorado vuelve a ser el claro */
+.pres--alba .topologia { --oro-pres: var(--oro); }
+.pres--alba { --oro-pres: var(--oro-tinta); }
+.pres--alba .diapo__antetitulo { color: var(--tinta); }
 .pres--alba .diapo__titulo, .pres--alba .diapo__titular { color: var(--tinta); text-shadow: none; }
 .pres--alba .diapo__titulo em, .pres--alba .diapo__titular em { color: var(--oro-tinta); }
+/* lo que cae sobre las sierras (claras al amanecer) va sobre un velo de noche, para que se lea siempre */
 .pres--alba .diapo__texto, .pres--alba .cifras, .pres--alba .modulos, .pres--alba .diapo__pie {
-  text-shadow: 0 0 2px rgba(11, 15, 20, 0.95), 0 0 10px rgba(11, 15, 20, 0.9), 0 0 26px rgba(11, 15, 20, 0.85);
+  width: fit-content;
+  padding: 10px 16px;
+  background: rgba(11, 15, 20, 0.72);
+  backdrop-filter: blur(6px);
+  color: var(--marfil);
+  text-shadow: none;
 }
+.pres--alba .modulos li { border-bottom-color: rgba(212, 175, 122, 0.32); }
 
 /* ---------- 2. Barra de arriba ---------- */
 .pres__barra {
@@ -79,7 +91,7 @@ html.pres-js, html.pres-js body { height: 100%; overflow: hidden; }
 .pres--dia .pres__logo .pres__logo-dia { opacity: 1; }
 .pres__titulo-doc { margin: 0; opacity: 0.8; }
 .pres__titulo-doc span { opacity: 0.6; }
-.pres__cuenta { margin: 0 0 0 auto; font-variant-numeric: tabular-nums; }
+.pres__cuenta { margin: 0 0 0 auto; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pres__cuenta-n { color: var(--oro-pres); font-size: 1.1em; }
 .pres__controles { display: flex; gap: 6px; flex-wrap: wrap; }
 
@@ -327,7 +339,8 @@ html.pres-js, html.pres-js body { height: 100%; overflow: hidden; }
 
 /* 13–16 · Respaldo */
 .captura { margin: 0; padding: 8px; max-width: min(100%, 140vh); }
-.captura img { display: block; width: 100%; height: auto; max-height: 64vh; object-fit: cover; object-position: top; }
+.captura { max-width: min(100%, 115vh); }
+.captura img { display: block; width: 100%; height: auto; max-height: 52vh; object-fit: cover; object-position: top; }
 
 /* ---------- 4. Pie: la regla de los 15 minutos ---------- */
 .pres__pie { position: fixed; left: var(--margen); right: var(--margen); bottom: clamp(10px, 2vh, 20px); z-index: 10; pointer-events: none; }

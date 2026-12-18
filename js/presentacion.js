@@ -101,6 +101,9 @@
     // El texto pasa a tinta cuando el cielo ya es de día (el mismo umbral que la portada)
     body.classList.toggle("pres--dia", cielo.tono > 3.5);
     body.classList.toggle("pres--alba", cielo.tono > 2.12 && cielo.tono <= 3.5);
+    // ¿Es claro lo alto del cielo, que es lo que queda detrás de la barra? (luminancia relativa, como js/pagina.js)
+    const lineal = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+    body.classList.toggle("pres--cielo-claro", 0.2126 * lineal(c.alto[0]) + 0.7152 * lineal(c.alto[1]) + 0.0722 * lineal(c.alto[2]) > 0.3);
     const tema = $('meta[name="theme-color"]');
     if (tema) tema.setAttribute("content", rgb(c.alto));
     sucio = true;
@@ -182,8 +185,10 @@
     apagarInstante();
     prepararInstante();
     inst.activo = true;
-    if (!hayGSAP || quieto()) { inst.p = 0.8; sucio = true; return; }
-    gsap.to(inst, { p: 1, duration: 11, delay: 1.4, ease: "none" });
+    // Con menos movimiento (o sin GSAP) se enseña el final: las cuatro líneas marcadas y el cerco cerrado
+    if (!hayGSAP || quieto()) { inst.p = 1; escenaInstante(1); sucio = true; return; }
+    // La cronología del texto avanza aunque no haya WebGL (sin paisaje, solo cambia el texto)
+    gsap.to(inst, { p: 1, duration: 11, delay: 1.4, ease: "none", onUpdate: () => { if (!T) escenaInstante(inst.p); } });
   }
 
   /* ---------- 5. Cada cuadro: la cámara sigue al plano, con un respirar lento y el ratón ---------- */
